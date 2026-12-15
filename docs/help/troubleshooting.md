@@ -60,6 +60,13 @@ Use the **Logs** tab (**Dashboard | Logs**) to inspect exact **UI Error** and **
   3. If **`3` emails in a row** skip consecutively, triggered the safety circuit breaker and stopped cleanly.
 - **How to resolve**: Check **Logs** for PayPal API/network errors; if the `3`-consecutive-skip safety stop triggered, verify your PayPal connection and click **⏯ Resume**.
 
+## `UK` or `USA` Developer Invite Shows `We’re unable to process this request. Please try again later.` (`HTTP 429`)
+- **What happened**: PayPal's Developer invite endpoint (`POST /businessmanage/users/api/v1/developer`) hit a temporary rate limit after sending multiple invites in a short window.
+- **What the extension did**:
+  1. Logged exact UI + `HTTP 429` diagnostics in **Logs**, closed the stale open dialog cleanly, and started an automatic interruptible cooldown (`75s` -> clean page reload retry `1/2`, then `120s` -> clean page reload retry `2/2`).
+  2. Preserved the target email and counters (`0` Skipped added). If both cooldown retries still hit `HTTP 429`, stopped safely with the email preserved.
+- **How to resolve**: Let the built-in cooldown finish (or wait `2–3` minutes before clicking **⏯ Resume** if `2/2` retries stopped), and consider setting **Delay (s)** to `15`–`25` seconds for larger batches to avoid PayPal rate limits.
+
 ## UK Session Auto-Recovery Stops (`CAPTCHA / security challenge`, `stopped after 2 attempts`, or `No TOTP secret`)
 - **What happened**: During **UK** auto-recovery, PayPal presented a CAPTCHA/security challenge, rejected login credentials, requested a 2FA code without a TOTP secret in **UK Creds (Optional)**, or reached the `2`-attempt safety limit.
 - **How to resolve**: Sign in manually in Chrome (solving any CAPTCHA or 2FA), open `https://www.paypal.com/businessmanage/users`, and click **⏯ Resume**.

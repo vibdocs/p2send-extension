@@ -17,4 +17,5 @@ draft: false
    - **Gmail Dot Retry Cap**: Tries up to **`3`** dot variants per `@gmail.com` / `@googlemail.com` duplicate; non-Gmail domains are never modified.
    - **Consecutive Skip Circuit Breaker**: Halts safely after **`3`** consecutive stuck/skipped emails on `UK`/`USA`.
    - **UK Auto-Recovery Cap**: Halts safely after **`2`** failed recovery attempts or **`5` minutes** of stale recovery state.
+   - **Rate-Limit (`HTTP 429`) Cooldown Cap**: Performs up to **`2`** interruptible cooldown reload retries (`75s` then `120s`) before pausing cleanly with your email preserved.
 7. **Popup View (`popup.html`) vs Side Panel (`sidepanel.html`)**: The standalone `popup.html` page omits the License Gate, **Logs** tab, **UK Recovery** panel, **Gmail Dot Retry** toggle, and **Keep-Alive (1.5m)** bar; use the Side Panel (toolbar icon) for all features.
