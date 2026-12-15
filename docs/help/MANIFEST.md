@@ -1,0 +1,10 @@
+# `docs/help/` — MANIFEST
+
+| Item | Type | Phase / Status | Description |
+| :--- | :--- | :--- | :--- |
+| `README.md` | File | Active | Purpose and update rules for `docs/help/`. |
+| `MANIFEST.md` | File | Active (`v3.0.1`) | Index of help, troubleshooting, FAQ, and limitations docs. |
+| `index.md` | File | Active (`v3.0.1`) | Help section overview. |
+| `troubleshooting.md` | File | Active (`v3.0.1`) | Exact v3.0.1 error messages, root causes, and verified recovery steps. |
+| `faq.md` | File | Active (`v3.0.1`) | Frequently asked questions covering countries, Done modal hold, logs, and RAM-only creds. |
+| `limitations.md` | File | Active (`v3.0.1`) | Verified product scope, browser boundaries, and built-in safety caps. |

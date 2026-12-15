@@ -1,0 +1,11 @@
+---
+title: Settings
+description: Configuration reference, default values, valid ranges, and storage rules for p2 send.
+order: 5
+---
+
+# Settings
+
+Reference documentation for every configurable option, timer, toggle, and storage boundary in **p2 send (`v3.0.1`)**.
+
+- [Extension Settings Reference](extension-settings.md) — Complete table of controls, defaults, valid ranges, and persistence rules.

@@ -1,0 +1,20 @@
+---
+title: Known Limitations
+description: Verified browser, PayPal scope, license connectivity, CAPTCHA, and built-in safety cap boundaries for p2 send.
+order: 3
+draft: false
+---
+
+# Known Limitations
+
+1. **Desktop Chrome Only (`Manifest V3`)**: Requires a desktop Chromium browser supporting `chrome.sidePanel`, `chrome.alarms`, and `chrome.storage.session`. Mobile browsers are not supported.
+2. **Active PayPal Users Page Scope**: Automation executes only on `https://www.paypal.com/*` tabs (specifically PayPal Business **Manage Users**, `https://www.paypal.com/businessmanage/users`).
+3. **Supported Countries Only**: Built and verified for **Mexico**, **Philippines**, **Australia**, **USA**, and **United Kingdom (UK)**. Other PayPal country wizards are not supported.
+4. **License Server Connectivity Required**: **LicenX** must be able to reach `https://ivib.cc` for initial activation and manual **Verify** checks.
+5. **No CAPTCHA Bypass**: If PayPal triggers a reCAPTCHA, hCaptcha, or security challenge during login or UK recovery, **p2 send** stops immediately for manual completion.
+6. **Safety Caps**:
+   - **Log History Cap**: Keeps the most recent **`300`** entries in **Logs** (older entries roll off automatically).
+   - **Gmail Dot Retry Cap**: Tries up to **`3`** dot variants per `@gmail.com` / `@googlemail.com` duplicate; non-Gmail domains are never modified.
+   - **Consecutive Skip Circuit Breaker**: Halts safely after **`3`** consecutive stuck/skipped emails on `UK`/`USA`.
+   - **UK Auto-Recovery Cap**: Halts safely after **`2`** failed recovery attempts or **`5` minutes** of stale recovery state.
+7. **Popup View (`popup.html`) vs Side Panel (`sidepanel.html`)**: The standalone `popup.html` page omits the License Gate, **Logs** tab, **UK Recovery** panel, **Gmail Dot Retry** toggle, and **Keep-Alive (1.5m)** bar; use the Side Panel (toolbar icon) for all features.
