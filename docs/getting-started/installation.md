@@ -25,7 +25,7 @@ draft: false
    - Click the **Pin** icon next to **p2 send**.
 
 ## Expected Result
-- **p2 send** appears in your Chrome Extensions list as version `3.0.1` with no manifest errors.
+- **p2 send** appears in your Chrome Extensions list as version `3.0.2` with no manifest errors.
 - Clicking the **p2 send** toolbar icon opens the **p2 send** Side Panel on the side of your browser window.
 
 ## Next Step

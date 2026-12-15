@@ -6,7 +6,7 @@
   "title": "p2 send",
   "category": "Browser Extensions",
   "description": "End-user guide for the p2 send Chrome extension: installation, LicenX activation, PayPal Business user automation, live logs, and UK session recovery.",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "accentColor": "#2563EB",
   "docsPath": "docs",
   "logoPath": ".vibtools/logo.png",
