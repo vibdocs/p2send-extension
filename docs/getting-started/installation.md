@@ -7,11 +7,11 @@ draft: false
 
 # Installation
 
-**Overview:** Install **p2 send** (`v3.0.2`) in **Google Chrome** either with the automated Windows PowerShell installer + isolated Chrome launcher (`launcher.exe`), or manually as an unpacked extension folder.
+**Overview:** Install **p2 send** (`v3.0.3`) in **Google Chrome** either with the automated Windows PowerShell installer + isolated Chrome launcher (`launcher.exe`), or manually as an unpacked extension folder.
 
 **Requirements:**
 - Desktop **Google Chrome** installed on your computer.
-- Either a local **p2 send** release folder containing `p2-send-v3.0.2-chrome.zip` and `launcher.exe`, OR the extracted `Extension/` folder (containing `manifest.json`).
+- Either a local **p2 send** release folder containing `p2-send-v3.0.3-chrome.zip` and `launcher.exe`, OR the extracted `Extension/` folder (containing `manifest.json`).
 
 ## Option 1: Automated Windows Installer (`installer/install.ps1`)
 
@@ -20,7 +20,7 @@ Recommended on **Windows 10 / Windows 11 (64-bit)**: installs `p2 send` into an 
 1. Open **PowerShell** in your release/repository folder.
 2. Run the local installer command:
    ```powershell
-   powershell -ExecutionPolicy Bypass -File .\installer\install.ps1 -LocalReleaseDir .\release\v3.0.2 -LauncherLocalPath .\launcher\target\release\launcher.exe
+   powershell -ExecutionPolicy Bypass -File .\installer\install.ps1 -LocalReleaseDir .\release\v3.0.3 -LauncherLocalPath .\launcher\target\release\launcher.exe
    ```
 3. Wait for SHA-256 verification and extraction to finish.
 4. Use the new **p2 send** shortcut on your **Desktop** any time to launch Google Chrome with **p2 send** loaded and your isolated session preserved.
@@ -40,7 +40,7 @@ Recommended on **Windows 10 / Windows 11 (64-bit)**: installs `p2 send` into an 
    - Click the **Pin** icon next to **p2 send**.
 
 ## Expected Result
-- **p2 send** opens in Google Chrome as version `3.0.2` with no manifest errors.
+- **p2 send** opens in Google Chrome as version `3.0.3` with no manifest errors.
 - Clicking the **p2 send** toolbar icon opens the **p2 send** Side Panel on the side of your browser window.
 
 ## Next Step

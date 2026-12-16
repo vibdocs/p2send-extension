@@ -3,10 +3,10 @@
 | Item | Type | Phase / Status | Description |
 | :--- | :--- | :--- | :--- |
 | `README.md` | File | Active | Purpose, accuracy rules, and update instructions for `docs/`. |
-| `MANIFEST.md` | File | Active (`v3.0.2`) | Index of all end-user documentation sections. |
-| `index.md` | File | Active (`v3.0.2`) | Main entry point and quick navigation for **p2 send** end-user documentation. |
-| `getting-started/` | Folder | Active (`v3.0.2`) | System requirements, installation, first-time setup, and LicenX activation guides. |
-| `guides/` | Folder | Active (`v3.0.2`) | Interface overview, Side Panel, Popup, Logs & Diagnostics, and UK Session Recovery guides. |
-| `workflows/` | Folder | Active (`v3.0.2`) | Step-by-step workflows for `MX / PH / AU`, `USA / UK` Developer invites, and Pause/Resume. |
-| `settings/` | Folder | Active (`v3.0.2`) | Complete reference for all extension controls, timers, toggles, and storage rules. |
-| `help/` | Folder | Active (`v3.0.2`) | Troubleshooting, FAQ, and verified product limitations. |
+| `MANIFEST.md` | File | Active (`v3.0.3`) | Index of all end-user documentation sections. |
+| `index.md` | File | Active (`v3.0.3`) | Main entry point and quick navigation for **p2 send** end-user documentation. |
+| `getting-started/` | Folder | Active (`v3.0.3`) | System requirements, installation, first-time setup, and LicenX activation guides. |
+| `guides/` | Folder | Active (`v3.0.3`) | Interface overview, Side Panel, Popup, Logs & Diagnostics, and UK Session Recovery guides. |
+| `workflows/` | Folder | Active (`v3.0.3`) | Step-by-step workflows for `MX / PH / AU`, `USA / UK` Developer invites, and Pause/Resume. |
+| `settings/` | Folder | Active (`v3.0.3`) | Complete reference for all extension controls, timers, toggles, and storage rules. |
+| `help/` | Folder | Active (`v3.0.3`) | Troubleshooting, FAQ, and verified product limitations. |

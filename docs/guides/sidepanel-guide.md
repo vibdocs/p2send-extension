@@ -7,7 +7,7 @@ draft: false
 
 # Side Panel Guide (`sidepanel.html`)
 
-**Overview:** The Chrome Side Panel is the primary workspace for configuring, running, and monitoring **p2 send (`v3.0.2`)**.
+**Overview:** The Chrome Side Panel is the primary workspace for configuring, running, and monitoring **p2 send (`v3.0.3`)**.
 
 **Location:** Click the **p2 send** icon in the Chrome toolbar to open the Side Panel beside your browser tab.
 
@@ -15,7 +15,7 @@ draft: false
 
 ## 1. Topbar & License Strip
 
-- **Topbar**: Displays the extension icon, **p2 send**, and version **`v3.0.2`**.
+- **Topbar**: Displays the extension icon, **p2 send**, and version **`v3.0.3`**.
 - **License Gate (when locked)**: Enter your LicenX key or click **Paste**, then click **Activate License**. See [License Activation](../getting-started/activation.md).
 - **Status Strip (when verified)**:
   - **VERIFIED** badge + **IDLE MODE** / **RUNNING** badge.
@@ -37,8 +37,9 @@ draft: false
 | :--- | :--- | :--- |
 | **Account** | Selects PayPal country workflow: `Mexico`, `Philippines`, `Australia`, `USA`, or `United Kingdom (UK)` | Always visible |
 | **User ID Prefix** | Optional alphanumeric prefix (`<prefix>####`) for generated User IDs; non-alphanumeric characters are stripped automatically. Leave blank for a random 9-character ID | Used by `MX`, `PH`, `AU`; bypassed on `USA` and `UK` |
-| **Auto-Login (UK)** | Enables automatic UK session recovery on logout/timeout | Visible only when **Account** = `United Kingdom (UK)` |
-| **UK Creds (Optional)** | Optional `email:password` or `email:password:2FA` stored in browser RAM (`chrome.storage.session`) for Tier 2 UK re-login, plus **Clear** button | Visible only when **Account** = `United Kingdom (UK)` |
+| **Auto-Login (UK / USA)** | Enables automatic session recovery on logout/timeout (`UK` & `USA`) | Visible when **Account** = `USA` or `United Kingdom (UK)` |
+| **Save Login (AES Local)** | Encrypts saved PayPal credentials locally using WebCrypto `AES-GCM` so they hydrate automatically across browser restarts (unchecking purges local vault immediately while keeping active RAM) | Visible when **Account** = `USA` or `United Kingdom (UK)` |
+| **PayPal Creds (Optional)** | Optional `email:password` or `email:password:2FA` stored in browser RAM (`chrome.storage.session`) plus optional AES-GCM encrypted local vault, with **Clear** button erasing both | Visible when **Account** = `USA` or `United Kingdom (UK)` |
 | **Gmail Dot Retry** | Retries up to `3` dot-inserted `@gmail.com` / `@googlemail.com` variants when PayPal reports `Duplicate Email` | Visible when **Account** = `USA` or `United Kingdom (UK)` |
 | **Email List** | One email per line. Invalid lines and duplicate lines are automatically filtered before Start/Resume | Always visible |
 | **Delay (s)** | Seconds to wait after each user (`0`–`120`, default `3`). On `UK` & `USA`, PayPal's `"Done"` confirmation modal stays visible during this wait | Always visible |

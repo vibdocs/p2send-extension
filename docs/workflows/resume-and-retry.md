@@ -27,5 +27,5 @@ draft: false
 
 ## Automatic Page Refresh (`Refresh`)
 
-- Set **Refresh** to a number *N* (default `10`). After every *N* completed users, **p2 send** saves your queue, reloads the PayPal **Manage Users** page to keep browser memory fresh, and **auto-resumes** once the page finishes loading.
+- Set **Refresh** to a number *N* (default `10`). After every *N* completed users, **p2 send** saves your queue, triggers a browser-level reload of the PayPal **Manage Users** tab, and **auto-resumes** cleanly once loaded (automatically retrying with a hard reload or resuming directly if PayPal's router blocks the reload so your queue never freezes).
 - Set **Refresh** to `0` if you never want automatic mid-batch page reloads.

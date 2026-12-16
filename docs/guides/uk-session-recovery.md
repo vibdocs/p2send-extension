@@ -7,33 +7,35 @@ draft: false
 
 # UK Session Recovery
 
-**Overview:** When running **United Kingdom (UK)** Developer invites, PayPal sessions can expire mid-batch. **Auto-Login (UK)** automatically pauses, recovers your session, and resumes your remaining email queue.
+**Overview:** When running **United Kingdom (UK)** or **USA** Developer invites, PayPal sessions can expire mid-batch. **Auto-Login (UK / USA)** automatically pauses, recovers your session, and resumes your remaining email queue.
 
-**Location:** Appears automatically below **User ID Prefix** when **Account** is set to **United Kingdom (UK)**.
+**Location:** Appears automatically below **User ID Prefix** when **Account** is set to **USA** or **United Kingdom (UK)**.
 
 ---
 
 ## Two Recovery Modes
 
 ### 1. Tier 1 — Manual Re-Login Auto-Resume (No Password Needed)
-- Leave **UK Creds (Optional)** blank and keep **Auto-Login (UK)** checked.
+- Leave **PayPal Creds (Optional)** blank and keep **Auto-Login (UK / USA)** checked.
 - If PayPal logs out or redirects to a sign-in page, **p2 send** saves your remaining queue (`jobAutoResume`) and waits for you to sign in manually.
 - As soon as you finish logging back in and land on PayPal **Manage Users**, automation resumes automatically.
 
-### 2. Tier 2 — Session-Only Auto-Login + Optional 2FA TOTP
-- Enter your UK PayPal credentials in **UK Creds (Optional)** using one of these formats:
+### 2. Tier 2 — Session + Encrypted Vault Auto-Login + Optional 2FA TOTP
+- Enter your PayPal credentials in **PayPal Creds (Optional)** using one of these formats, **or** sign in once normally on PayPal's sign-in page — **p2 send** passively captures your login email and password into your browser session (and encrypted AES vault when **Save Login (AES Local)** is checked, preserving any `:2FA_TOTP_SECRET` configured for that email):
   - `email:password`
   - `email:password:2FA_TOTP_SECRET` (Base32 TOTP secret for automatic 6-digit authenticator code generation)
-- Click **Clear** anytime to wipe credentials immediately.
+- Keep **Save Login (AES Local)** checked to persist credentials across browser restarts using 256-bit WebCrypto **AES-GCM** encryption (`ukSavedCredsEnc` in `chrome.storage.local` — plaintext passwords are never saved to disk), or uncheck it to keep credentials strictly in browser RAM (`chrome.storage.session`) only.
+- When PayPal throttles Developer invites (`15s` `'processing'` hangs or `HTTP 429` persisting across `1` clean page reload) while **Auto-Login (UK / USA)** is enabled, **p2 send** preserves all queued emails, navigates through `https://www.paypal.com/signout` -> `https://www.paypal.com/signin` (up to `3` cycles per batch with a `45s` loop guard), and resumes cleanly on **Manage Users**.
+- Click **Clear** anytime to wipe credentials immediately from both RAM and the encrypted local vault.
 
 > [!IMPORTANT]
-> **Volatile RAM Storage Only:** **UK Creds (Optional)** is stored exclusively in `chrome.storage.session` (browser RAM). It is **never** written to disk and clears automatically as soon as you close Chrome.
+> **Encrypted Persistence vs RAM-Only:** When **Save Login (AES Local)** is enabled, credentials are encrypted locally with WebCrypto **AES-GCM** (`ukSavedCredsEnc`) and automatically re-hydrated into volatile `chrome.storage.session` on startup. Turning off **Save Login (AES Local)** deletes the encrypted local vault immediately while keeping active RAM credentials until Chrome closes or **Clear** is clicked.
 
 ---
 
 ## Built-In Safety Guards
 
-- **Retry Cap (`2` attempts)**: If recovery fails twice in a row (for example, rejected credentials or missing 2FA secret), **p2 send** disarms recovery and stops safely with your queue intact.
-- **5-Minute Stale Timeout**: Stale recovery states older than `5` minutes are cleared automatically.
-- **CAPTCHA Hard Stop**: If PayPal presents a reCAPTCHA, hCaptcha, or security challenge at any stage, **p2 send** stops immediately so you can solve it manually and click **⏯ Resume**.
+- **One Touch (`#slLanding`) & Chrome Autofill Support**: Automatically dismisses PayPal's secondary One Touch prompt when needed and can submit browser-autofilled `#email` + `#password` fields even if **PayPal Creds (Optional)** was left empty.
+- **Manual 2FA / App Approval Graceful Pause (`awaiting_manual_signin`)**: If PayPal requests **Open the PayPal app** approval, an OTP without a configured TOTP secret, or a CAPTCHA/security check, **p2 send** pauses without clearing your remaining queue (`jobAutoResume` remains armed up to `15` minutes in-page). As soon as you approve manually and PayPal opens your dashboard (`/mep/dashboard`), **p2 send** routes back to **Manage Users** and resumes automatically (or you can click **⏯ Resume** anytime).
+- **Hard-Stop on Rejected Credentials & Retry Cap (`2` attempts)**: Invalid passwords, locked accounts, or rejected TOTP secrets disarm auto-login cleanly with your email queue intact so the extension never loops on bad credentials.
 - **Progress Preservation**: Both your **Sent** and **Skipped** (`Failed`) counts remain intact across recovery reloads.

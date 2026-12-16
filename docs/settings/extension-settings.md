@@ -17,8 +17,9 @@ All settings are configured directly in the **p2 send** Side Panel (`Dashboard`)
 | :--- | :--- | :--- | :--- | :--- |
 | **Account** | `Mexico` | `Mexico`, `Philippines`, `Australia`, `USA`, `United Kingdom (UK)` | `chrome.storage.local` (active job) | Selects the country workflow and shows/hides **UK Recovery** and **Gmail Dot Retry** panels |
 | **User ID Prefix** | Empty (`""`) | Letters & numbers (`a-z`, `A-Z`, `0-9`); non-alphanumeric chars stripped | `chrome.storage.local` (active job) | Prepends `<prefix>` + 4 random digits for `MX`/`PH`/`AU` User IDs; bypassed on `USA`/`UK` |
-| **Auto-Login (UK)** | Checked (`true`) | Checkbox (`ON` / `OFF`) | `chrome.storage.local.ukAutoRecovery` | Enables automatic UK session recovery & auto-resume on timeout/logout |
-| **UK Creds (Optional)** | Empty (`""`) | `email:password` or `email:password:2FA` (Base32 TOTP) | `chrome.storage.session.ukSessionCreds` (**RAM only**) | Optional Tier 2 auto-login credentials; auto-erased when Chrome closes or when **Clear** is clicked |
+| **Auto-Login (UK / USA)** | Checked (`true`) | Checkbox (`ON` / `OFF`) | `chrome.storage.local.ukAutoRecovery` | Enables automatic session recovery & auto-resume on timeout/logout (`UK` & `USA`) |
+| **Save Login (AES Local)** | Checked (`true`) | Checkbox (`ON` / `OFF`) | `chrome.storage.local.ukSaveCredsLocal` + `ukSavedCredsEnc` (`AES-GCM`) | Persists PayPal credentials across browser restarts in WebCrypto `AES-GCM` encrypted form (no plaintext passwords on disk) |
+| **PayPal Creds (Optional)** | Empty (`""`) | `email:password` or `email:password:2FA` (Base32 TOTP) | `chrome.storage.session.ukSessionCreds` (RAM) + optional `ukSavedCredsEnc` (`AES-GCM`) | Optional Tier 2 auto-login credentials; erased from both RAM & local vault when **Clear** is clicked |
 | **Gmail Dot Retry** | Checked (`true`) | Checkbox (`ON` / `OFF`) | `chrome.storage.local.gmailDotRetry` | Retries up to `3` Gmail dot-inserted variants on `Duplicate Email` (`UK` & `USA` only) |
 | **Delay (s)** | `3` | Integer `0`–`120` seconds | `chrome.storage.local.jobDelayMs` | Wait time after each invite; holds `"Done"` popup open during wait on `UK`/`USA` |
 | **Refresh** | `10` | Integer `0`–`500` users (`0` = disabled) | `chrome.storage.local.jobRefreshEvery` | Automatically reloads PayPal and resumes after every *N* users |
@@ -28,5 +29,5 @@ All settings are configured directly in the **p2 send** Side Panel (`Dashboard`)
 
 ## Data Persistence & Privacy Summary
 
-- **Saved Across Browser Restarts (`chrome.storage.local`)**: LicenX session state, `Keep-Alive (1.5m)` toggle, `Auto-Login (UK)` toggle, `Gmail Dot Retry` toggle, active/paused batch queue (`jobEmails`, `jobOriginalTotal`, `jobSkippedCount`, `Delay (s)`, `Refresh`, `Account`, `User ID Prefix`), and persistent **Logs** (`jobLogs`, max `300` entries until **Clear Logs**).
-- **RAM-Only (`chrome.storage.session`)**: Optional **UK Creds (Optional)** — never written to disk and cleared automatically on browser close or **Clear**.
+- **Saved Across Browser Restarts (`chrome.storage.local`)**: LicenX session state, `Keep-Alive (1.5m)` toggle, `Auto-Login (UK / USA)` toggle, `Save Login (AES Local)` toggle, optional `AES-GCM` encrypted `ukSavedCredsEnc`, `Gmail Dot Retry` toggle, active/paused batch queue (`jobEmails`, `jobOriginalTotal`, `jobSkippedCount`, `Delay (s)`, `Refresh`, `Account`, `User ID Prefix`), and persistent **Logs** (`jobLogs`, max `300` entries until **Clear Logs**).
+- **RAM Session (`chrome.storage.session`)**: Active `ukSessionCreds` (hydrated from `ukSavedCredsEnc` when **Save Login (AES Local)** is enabled, or strictly RAM-only when disabled) — cleared immediately on **Clear**.

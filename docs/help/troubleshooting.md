@@ -35,14 +35,14 @@ Use the **Logs** tab (**Dashboard | Logs**) to inspect exact **UI Error** and **
 - **What the extension did**: Stopped immediately and kept the unconfirmed email in **Email List**.
 - **How to resolve**: Open the **Logs** tab to review the captured **UI Error** and **Network Error**, resolve the account/input issue if needed, and click **⏯ Resume**.
 
-## Invalid `UK Creds (Optional)` Format
-- **What happened**: You selected **United Kingdom (UK)** and entered a non-empty value in **UK Creds (Optional)** that does not match `email:password` or `email:password:2FA_TOTP`.
+## Invalid `PayPal Creds (Optional)` Format (`UK` / `USA`)
+- **What happened**: You selected **United Kingdom (UK)** or **USA** and entered a non-empty value in **PayPal Creds (Optional)** that does not match `email:password` or `email:password:2FA_TOTP`.
 - **What the extension did**: Blocked starting before toggling **RUNNING** and did not store the invalid string.
-- **How to resolve**: Click **Clear** to use manual re-login auto-resume, or enter `email:password` (or `email:password:2FA_TOTP` with a valid Base32 secret). Credentials are stored in RAM only (`chrome.storage.session`) and clear when Chrome closes.
+- **How to resolve**: Click **Clear** to purge stored credentials (using passive capture, Chrome Autofill, or manual re-login auto-resume instead), or enter `email:password` (or `email:password:2FA_TOTP` with a valid Base32 secret). Active session credentials live in volatile RAM (`chrome.storage.session`), with optional **Save Login (AES Local)** 256-bit WebCrypto AES-GCM persistence across restarts.
 
 ## UK Automation Stops (`Flow mismatch`, `protocol checkbox remained unchecked`, or `UK PayPal alert`)
 - **What happened**: While running **United Kingdom (UK)**, PayPal opened a different country form instead of the UK Developer radio, rejected protocol checkbox verification, or displayed a PayPal alert.
-- **How to resolve**: Switch **Account** if your PayPal account uses a different country wizard, confirm you are logged in on `https://www.paypal.com/businessmanage/users`, and click **⏯ Resume**.
+- **How to resolve**: Switch **Account** if your PayPal account uses a different country wizard, confirm you are logged in on `https://www.paypal.com/businessmanage/users`, and click **⏯ Resume**. (If you clicked **■ Stop** while the modal was waiting on the protocol checkbox, the extension stops quietly without logging a false checkbox error.)
 
 ## `UK` or `USA` Developer Invite Shows `Duplicate Email`
 - **What happened**: PayPal returned **`Duplicate Email`** inside **Invite your developer** (usually because that address is already pending or active on the account).
@@ -53,23 +53,25 @@ Use the **Logs** tab (**Dashboard | Logs**) to inspect exact **UI Error** and **
 - **How to resolve**: Verify whether skipped non-Gmail addresses are already listed under PayPal Users, or uncheck **Gmail Dot Retry** if you do not want Gmail dot variants attempted.
 
 ## `UK` or `USA` Developer Invite Hangs in Processing (`>15s` / `>20s`)
-- **What happened**: PayPal kept **Invite** spinning for over `15s` or failed to confirm within `20s` while your session remained logged in.
+- **What happened**: PayPal kept **Invite** spinning for over `15s` or failed to confirm within `20s` while your session remained logged in (common after sending `10–15` rapid invites).
 - **What the extension did**:
-  1. Logged UI + Network diagnostics in **Logs**, incremented **Failed** (`Skipped`), and removed only the stuck email.
-  2. Dismissed the hung modal inside the page (`0` reload loops) and moved immediately to the next email (only performing `1` clean reload if React froze the dialog).
-  3. If **`3` emails in a row** skip consecutively, triggered the safety circuit breaker and stopped cleanly.
-- **How to resolve**: Check **Logs** for PayPal API/network errors; if the `3`-consecutive-skip safety stop triggered, verify your PayPal connection and click **⏯ Resume**.
+  1. Logged UI + Network diagnostics in **Logs** and performed **`1` clean browser tab reload** while **keeping the current email in your queue** (`0` skips burned).
+  2. If throttling persisted after that reload while **Auto-Login (UK / USA)** was enabled (`<= 3` cycles per batch, `45s` loop guard), preserved your entire remaining **Email List**, navigated `https://www.paypal.com/signout` -> `https://www.paypal.com/signin`, and re-authenticated / resumed cleanly.
+  3. Only if **Auto-Login (UK / USA)** was disabled or the `3`-cycle throttle budget was exhausted did it skip the hung item cleanly (`Failed` / `Skipped` counter, dismissing the dialog without reload loops) and enforce the `3`-consecutive-skip safety circuit breaker.
+- **How to resolve**: Enable **Auto-Login (UK / USA)** (or increase **Delay (s)** to `12`–`20`s for large batches) so PayPal's burst throttle triggers an automatic session reset instead of skipping emails; check **Logs** for API/network errors and click **⏯ Resume** if stopped.
 
 ## `UK` or `USA` Developer Invite Shows `We’re unable to process this request. Please try again later.` (`HTTP 429`)
-- **What happened**: PayPal's Developer invite endpoint (`POST /businessmanage/users/api/v1/developer`) hit a temporary rate limit after sending multiple invites in a short window.
+- **What happened**: PayPal's Developer invite endpoint (`POST /businessmanage/users/api/v1/developer`) hit a rate limit after sending multiple invites in a short window.
 - **What the extension did**:
-  1. Logged exact UI + `HTTP 429` diagnostics in **Logs**, closed the stale open dialog cleanly, and started an automatic interruptible cooldown (`75s` -> clean page reload retry `1/2`, then `120s` -> clean page reload retry `2/2`).
-  2. Preserved the target email and counters (`0` Skipped added). If both cooldown retries still hit `HTTP 429`, stopped safely with the email preserved.
-- **How to resolve**: Let the built-in cooldown finish (or wait `2–3` minutes before clicking **⏯ Resume** if `2/2` retries stopped), and consider setting **Delay (s)** to `15`–`25` seconds for larger batches to avoid PayPal rate limits.
+  1. Logged exact UI + `HTTP 429` diagnostics in **Logs** and ran `1` clean page reload retry preserving the target email.
+  2. On persistent throttle: if **Auto-Login (UK / USA)** is active (and within the `3`-cycle limit), reset the session via `/signout` -> `/signin` with the full email list preserved; otherwise fell back to an automatic interruptible cooldown (`75s` -> clean reload `1/2`, then `120s` -> clean reload `2/2`, `0` Skipped added).
+- **How to resolve**: Keep **Auto-Login (UK / USA)** enabled or let the built-in cooldown finish (or wait `2–3` minutes before clicking **⏯ Resume** if retries stopped), and consider setting **Delay (s)** to `15`–`25` seconds for larger batches.
 
-## UK Session Auto-Recovery Stops (`CAPTCHA / security challenge`, `stopped after 2 attempts`, or `No TOTP secret`)
-- **What happened**: During **UK** auto-recovery, PayPal presented a CAPTCHA/security challenge, rejected login credentials, requested a 2FA code without a TOTP secret in **UK Creds (Optional)**, or reached the `2`-attempt safety limit.
-- **How to resolve**: Sign in manually in Chrome (solving any CAPTCHA or 2FA), open `https://www.paypal.com/businessmanage/users`, and click **⏯ Resume**.
+## Session Auto-Recovery Pauses or Stops (`App 2FA`, `CAPTCHA`, `One Touch`, or Rejected Creds)
+- **What happened**: During **UK** or **USA** recovery, PayPal requested **Open the PayPal app** push approval, an OTP code without a TOTP secret configured, a CAPTCHA/security challenge, rejected stored login credentials, or hit the `2`-attempt credential retry limit.
+- **How the extension behaves**:
+  - **App Approval / Missing-TOTP 2FA / CAPTCHA (`awaiting_manual_signin`)**: **p2 send** pauses safely without erasing your queue (`jobAutoResume` remains armed up to `15` minutes in-page; background `tabs.onUpdated` checks up to `5` minutes). As soon as you complete sign-in manually and PayPal loads `/mep/dashboard`, **p2 send** automatically navigates back to `/businessmanage/users/` and resumes your queue (or you can click **⏯ Resume** anytime).
+  - **Rejected Password / Invalid Base32 Secret (`fatal`)**: Disarms Auto-Login cleanly with your remaining **Email List** intact; update or click **Clear** on **PayPal Creds (Optional)**, sign in manually, and click **⏯ Resume**.
 
 ## License Activation or Clipboard Paste Issues
 - **`Clipboard access blocked — press Ctrl+V to paste.`**: Click inside **License Key** and paste with `Ctrl+V`.
