@@ -1,6 +1,6 @@
 ---
 title: Frequently Asked Questions (FAQ)
-description: Answers to common questions about supported countries, Done modal hold, persistent Logs, and RAM-only UK credentials.
+description: Answers to common questions about supported countries, Done modal hold, permanent Stats, Logs, and UK/USA RAM + AES-GCM credentials.
 order: 2
 draft: false
 ---
@@ -19,11 +19,11 @@ On `USA` and `UK`, **p2 send** intentionally keeps the `"Done"` confirmation pop
 ### What is the difference between `Failed` in `LIVE STATUS` and `Skipped`?
 In **LIVE STATUS**, the **Failed** card counts emails that were skipped due to permanent PayPal rejections (such as `Duplicate Email` after exhausting Gmail dot retries) or stuck/timed-out invites. You can see the exact per-email **UI Error** and **Network Error** inside the **Logs** tab.
 
-### Do my logs disappear when I click `Stop` or start a new batch?
-No. Saved logs (up to `300` entries) persist across Side Panel close/reopen, **Stop**, and new **Start** runs. Only clicking **Clear Logs** in the **Logs** tab clears them.
+### Do my logs and Stats reset when I click `Stop`, `Resume`, or finish a batch?
+No. **Sent** and **Total** progress for an active batch stay preserved across **⏯ Resume** and auto-resume reloads (`Email List` edits adjust only the remaining total without resetting `Sent` to `0`). In addition, saved **Stats** (lifetime totals, per-account counts, and up to `30` batch sessions in the **Stats** tab) stay saved across finished batches and new **Start** runs until you click **Reset Stats**, and saved logs (up to `300` entries) persist until you click **Clear Logs** in the **Logs** tab.
 
-### Are my `UK Creds (Optional)` saved to disk?
-No. **UK Creds (Optional)** are stored strictly in volatile browser RAM (`chrome.storage.session`) and are automatically wiped when you close Chrome or click **Clear**.
+### Are my `PayPal Creds (Optional)` saved to disk?
+By default, **PayPal Creds (Optional)** live in volatile browser RAM (`chrome.storage.session`), and when **Save Login (AES Local)** is checked, they are encrypted using 256-bit WebCrypto **AES-GCM** (`ukSavedCredsEnc` in `chrome.storage.local` — never stored as plaintext) so sessions persist across browser restarts. Uncheck **Save Login (AES Local)** anytime to keep RAM-only storage, or click **Clear** to erase both RAM and encrypted storage immediately.
 
 ### Does **p2 send** work if Chrome is minimized or PayPal logs out?
-Automation runs inside the active PayPal tab. If PayPal logs out on `MX`/`PH`/`AU`/`USA`, **p2 send** stops safely and preserves your queue for **⏯ Resume**. On **UK** with **Auto-Login (UK)** enabled, it can resume automatically after manual or credential-assisted login (unless a CAPTCHA appears).
+Automation runs inside the active PayPal tab. If PayPal logs out on `MX`/`PH`/`AU`, **p2 send** stops safely and preserves your queue for **⏯ Resume**. On **`UK` and `USA`** with **Auto-Login (UK / USA)** enabled, it can recover automatically or pause cleanly (`awaiting_manual_signin`) if App 2FA or a CAPTCHA appears and auto-resume once you reach your dashboard / Manage Users.

@@ -11,7 +11,7 @@ draft: false
 
 **Requirements:**
 - Active LicenX license (`VERIFIED`).
-- Logged-in PayPal Business **Manage Users** page (`https://www.paypal.com/businessmanage/users`).
+- Logged-in PayPal Business account (clicking **▶ Start** or **⏯ Resume** opens `https://www.paypal.com/businessmanage/users/` automatically if not already open).
 - **Account** set to **Mexico**, **Philippines**, or **Australia** matching your PayPal account's country.
 
 ---

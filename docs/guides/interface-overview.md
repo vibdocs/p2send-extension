@@ -1,6 +1,6 @@
 ---
 title: Interface Overview
-description: Complete layout map of the p2 send Side Panel, License Gate, Dashboard and Logs tabs, and status badges.
+description: Complete layout map of the p2 send Side Panel, License Gate, Dashboard, Stats, and Logs tabs, and status badges.
 order: 1
 draft: false
 ---
@@ -14,21 +14,21 @@ draft: false
 ## Screen Hierarchy
 
 ```text
-p2 send v3.0.3 Topbar (Logo + Title + Version)
+p2 send v3.0.4 Topbar (Logo + Title + Version)
  ├── License Gate (shown when LOCKED)
  │    ├── License Key input + Paste button
  │    ├── Status message + Activate License button
  │    └── Support Contact Card (WhatsApp, Telegram, Website, Copyright)
  │
  └── Main Workspace (shown when VERIFIED)
-      ├── Navigation Tabs: [ Dashboard ]  [ Logs (error badge) ]
+      ├── Navigation Tabs: [ Dashboard ]  [ Stats ]  [ Logs (error badge) ]
       │
       ├── Dashboard Tab
       │    ├── Status Strip: [VERIFIED] [IDLE MODE / RUNNING] | [Verify] [Logout]
       │    ├── Account selector (Mexico, Philippines, Australia, USA, United Kingdom (UK))
       │    ├── User ID Prefix (used on MX / PH / AU)
       │    ├── Contextual Panels:
-      │    │    ├── UK Recovery Panel (visible only when Account = UK)
+      │    │    ├── UK / USA Recovery Panel (visible when Account = USA or UK; Auto-Login, Save Login AES Local, PayPal Creds + Clear)
       │    │    └── Gmail Dot Retry Toggle (visible only when Account = USA or UK)
       │    ├── Email List textarea + inline progress summary
       │    ├── Delay (s) & Refresh inputs
@@ -37,6 +37,13 @@ p2 send v3.0.3 Topbar (Logo + Title + Version)
       │    ├── LIVE STATUS Cards: [ Total ] [ Sent ] [ Failed ] [ Remaining ] + Progress Bar
       │    ├── Live Status Box (current step / error text)
       │    └── Keep-Alive (1.5m) toggle + last ping note
+      │
+      ├── Stats Tab
+      │    ├── Toolbar: Overall Statistics title + [Reset Stats] button
+      │    ├── Overall KPI Cards: [ Attempted ] [ Sent ] [ Failed ] [ Rate % ] + Total Runs
+      │    ├── Current Batch live summary
+      │    ├── By Account breakdown (UK, USA, MX, PH, AU)
+      │    └── Recent Sessions history list (up to 30 batches across completed/stopped/running runs)
       │
       └── Logs Tab
            ├── Toolbar: Filter dropdown (All / Errors & Skips / Success Only) + [Copy All Logs] [Clear Logs]

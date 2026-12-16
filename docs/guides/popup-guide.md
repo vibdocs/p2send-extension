@@ -17,8 +17,8 @@ draft: false
 | :--- | :--- | :--- |
 | **Default Toolbar Action** | Yes — opens automatically when you click the **p2 send** icon | No — secondary compact page |
 | **LicenX License Gate** | Included (`#licenseScreen`, **Paste**, **Verify**, **Logout**) | Not rendered |
-| **Dashboard \| Logs Tabs** | Included (persistent error logs & **Copy All Logs**) | Not rendered |
-| **UK Recovery Panel** | Included (**Auto-Login (UK)** & **UK Creds**) | Not rendered |
+| **Dashboard \| Stats \| Logs Tabs** | Included (permanent **Stats** KPIs/history + **Logs** & **Copy All Logs**) | Not rendered |
+| **UK / USA Recovery Panel** | Included (**Auto-Login (UK / USA)**, **Save Login (AES Local)** & **PayPal Creds (Optional)**) | Not rendered |
 | **Gmail Dot Retry Toggle** | Included (`USA` & `UK`) | Not rendered |
 | **Keep-Alive (1.5m) Bar** | Included | Not rendered |
 | **Core Automation Controls** | **Account**, **User ID Prefix**, **Email List**, **Delay (s)**, **Refresh**, **Open Users Page**, **Start / Resume / Stop**, **LIVE STATUS**, **Status Box** | Same core controls |

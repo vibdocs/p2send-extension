@@ -1,36 +1,54 @@
 ---
 title: Installation
-description: Step-by-step instructions to load the unpacked p2 send Chrome extension and pin it to the toolbar.
+description: Install p2 send in Google Chrome via the one-command Windows CLI installer or manually as an unpacked Chrome extension.
 order: 2
 draft: false
 ---
 
 # Installation
 
-**Overview:** Install **p2 send** (`v3.0.3`) in **Google Chrome** either with the automated Windows PowerShell installer + isolated Chrome launcher (`launcher.exe`), or manually as an unpacked extension folder.
+**Overview:** Install **p2 send** (`v3.0.4`) in **Google Chrome** either using the **one-command Windows CLI installer** (recommended — installs an isolated Chrome profile and Rust CDP launcher automatically from Cloudflare R2) or manually as an unpacked extension folder.
 
 **Requirements:**
 - Desktop **Google Chrome** installed on your computer.
-- Either a local **p2 send** release folder containing `p2-send-v3.0.3-chrome.zip` and `launcher.exe`, OR the extracted `Extension/` folder (containing `manifest.json`).
+- For **Option 1 (Windows CLI)**: **Windows 10 / Windows 11 (64-bit)**, **PowerShell 5.1+**, and internet access to `https://get.vib.tools` and `https://dl.vib.tools`.
+- For **Option 2 (Manual Unpacked)**: An extracted `p2 send` extension folder (`Extension/` or extracted `p2-send-v3.0.4-chrome.zip`) containing `manifest.json`.
 
-## Option 1: Automated Windows Installer (`installer/install.ps1`)
+---
 
-Recommended on **Windows 10 / Windows 11 (64-bit)**: installs `p2 send` into an isolated Chrome profile (`%LOCALAPPDATA%\VibTools\p2-send\profile`) without touching your personal Chrome profile, creates a **p2 send** Desktop shortcut, and loads the extension automatically via Chrome CDP (`Extensions.loadUnpacked`).
+## Option 1: One-Command Windows CLI Installer (Recommended)
 
-1. Open **PowerShell** in your release/repository folder.
-2. Run the local installer command:
+Installs `p2 send` cleanly into `%LOCALAPPDATA%\VibTools\p2-send` using SHA-256 verified release artifacts (`p2-send-v3.0.4-chrome.zip` and `launcher.exe`) without modifying your personal Chrome profile, creates a **p2 send** Desktop shortcut, and opens Google Chrome with the extension loaded automatically via Chrome DevTools Protocol (`Extensions.loadUnpacked`).
+
+1. Open **Windows PowerShell**.
+2. Run the one-line installer command:
    ```powershell
-   powershell -ExecutionPolicy Bypass -File .\installer\install.ps1 -LocalReleaseDir .\release\v3.0.3 -LauncherLocalPath .\launcher\target\release\launcher.exe
+   irm "https://get.vib.tools/p2-send" | iex
    ```
-3. Wait for SHA-256 verification and extraction to finish.
-4. Use the new **p2 send** shortcut on your **Desktop** any time to launch Google Chrome with **p2 send** loaded and your isolated session preserved.
+3. Wait for SHA-256 verification, ZIP extraction, Desktop shortcut creation, and Chrome auto-launch to complete.
+4. Next time, double-click the **p2 send** shortcut on your **Desktop** to open the isolated Chrome profile with **p2 send** preloaded.
 
 > [!NOTE]
-> Re-running the installer to update **p2 send** replaces only `extension\` and `bin\launcher.exe` — your saved **LicenX** session and PayPal login data in `profile\` stay intact.
+> **Profile-Safe Upgrades:** Re-running `irm "https://get.vib.tools/p2-send" | iex` replaces only `extension\` and `bin\launcher.exe` — your saved **LicenX** activation, permanent **Stats**, **Logs**, and PayPal browser session inside `profile\` stay intact.
+
+### Optional CLI Script Parameters
+If you save or run `installer.ps1` directly from PowerShell, the installer also accepts:
+- `-Version 3.0.4` — Pin a specific trusted version (`3.0.1`, `3.0.2`, `3.0.3`, or `3.0.4`).
+- `-InstallRoot <path>` — Override the `%LOCALAPPDATA%\VibTools\p2-send` install folder.
+- `-NoLaunch` — Skip launching Chrome immediately after installation.
+- `-NoShortcut` — Skip creating the Desktop shortcut (`p2 send.lnk`).
+- **Developers (Local Repository Build)**:
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\installer\install.ps1 -LocalReleaseDir .\release\v3.0.4 -LauncherLocalPath .\launcher\target\release\launcher.exe
+  ```
+
+---
 
 ## Option 2: Manual Chrome Installation (Unpacked Folder)
 
-1. If you received a `.zip` archive, extract it to a permanent folder on your computer so the folder containing `manifest.json` is accessible.
+Use this option on **macOS**, **Linux**, or if you prefer loading `p2 send` manually inside your regular Chrome profile:
+
+1. If you downloaded `p2-send-v3.0.4-chrome.zip`, extract it into a permanent folder containing `manifest.json`.
 2. Open Google Chrome and go to `chrome://extensions/`.
 3. Turn on **Developer mode** using the toggle in the top-right corner of the Extensions page.
 4. Click **Load unpacked** in the top-left toolbar.
@@ -39,8 +57,10 @@ Recommended on **Windows 10 / Windows 11 (64-bit)**: installs `p2 send` into an 
    - Click the **Extensions** puzzle icon in Chrome's toolbar.
    - Click the **Pin** icon next to **p2 send**.
 
+---
+
 ## Expected Result
-- **p2 send** opens in Google Chrome as version `3.0.3` with no manifest errors.
+- **p2 send** opens in Google Chrome as version `3.0.4` with no manifest errors.
 - Clicking the **p2 send** toolbar icon opens the **p2 send** Side Panel on the side of your browser window.
 
 ## Next Step

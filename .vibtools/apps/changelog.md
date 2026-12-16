@@ -1,8 +1,21 @@
 # Release Changelog
 
-## v3.0.3 (2026-12-16)
+## v3.0.4 (2026-12-16)
 
 **Latest stable Chrome release & Windows automated installer**
+
+- **Added:** Topbar **Help** documentation icon (`#helpDocsLink` -> `https://docs.vib.tools/p2-send/`) accessible across both the License screen and main Control Deck.
+- **Added:** Persistent **`Dashboard | Stats | Logs`** navigation and serialized `jobStats` ledger tracking cumulative `Attempted`, `Sent`, `Failed`, `Success %`, per-account totals, and recent sessions (`<= 30`, with explicit **Reset Stats**), plus `Sent` counter continuity across pauses, `Resume`, and `Auto-Refresh`.
+- **Added:** Smart off-URL **Start** / **Resume** auto-navigation to `https://www.paypal.com/businessmanage/users/` from any tab or PayPal page, plus expanded `manifest.json` coverage across `13` regional PayPal domains (`com`, `co.uk`, `com.au`, `com.mx`, `com.ph`, `ca`, `auth.paypal.com`).
+- **Added:** Auto-handling of PayPal `"Need more time?"` **Stay Logged In** dialogs, `Active-Run Lease` (`Paused • Run Guard`) unexpected-reload self-rescue & `RUNNING` badge reconciliation, and port-backed `p2Storage` compatibility with LicenX `TRUSTED_CONTEXTS`.
+- **Fixed:** Eliminated `/uk/home` -> `/signin/` -> `awaiting_manual_signin` recovery races (`900ms` nudge cooldown + `8s` status dedup + in-flight nav lock), fixed `/challenges` 2FA vs CAPTCHA disambiguation, and routed page-level `"We're unable to process this request"` (`!Add User`) banners into clean throttle recovery.
+- **Docs:** Updated public user documentation (`installation.md`, `first-time-setup.md`, `faq.md`, `limitations.md`, guides) to document the one-command Windows CLI (`irm "https://get.vib.tools/p2-send" | iex`), `Stats` tab, `UK / USA` AES local vault, and `15m` recovery window.
+
+[Download v3.0.4 ZIP](https://dl.vib.tools/extension/p2-send/v3.0.4/p2-send-v3.0.4-chrome.zip) · **SHA256:** `84f5d7b7afd4f5c0e8f57515c7e437191d33b21cdef7f154785029b86c72771e`
+
+## v3.0.3 (2026-12-16)
+
+**Deprecated — superseded by `v3.0.4` Stats tab, Start/Resume Manage Users auto-navigation, Stay Logged In, Auto-Login race fixes, and Topbar Help link**
 
 - **Added:** Browser-level `chrome.tabs.reload` port bridge (`tabControl`) and shared 3-layer `performAutoRefreshReload()` + `pageshow` BFCache rescue eliminating `Auto-Refresh` mid-batch hangs across `UK`, `USA`, `MX`, `PH`, and `AU`, with clean `Stop`/`Start` watchdog cancellation.
 - **Added:** Silent throttle (`>15s 'processing'` / `HTTP 429`) `1-reload -> /signout -> /signin` session recovery preserving queued emails (`max 3` cycles / `45s` loop guard) plus `Auto-Login (UK / USA)` panel visibility and passive `/signin` credential capture.

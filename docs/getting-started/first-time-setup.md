@@ -19,14 +19,14 @@ draft: false
 
 1. **Open the Side Panel**: Click the **p2 send** icon in the Chrome toolbar.
 2. **Open PayPal Manage Users**:
-   - Click **Open Users Page** in the Side Panel. Chrome navigates your active tab to `https://www.paypal.com/businessmanage/users`.
+   - Click **Open Users Page** in the Side Panel to open `https://www.paypal.com/businessmanage/users/`, or simply leave any tab open and click **▶ Start** / **⏯ Resume** later (**p2 send** navigates the active tab to `https://www.paypal.com/businessmanage/users/` automatically before starting if it is not open yet).
    - If you are not signed in yet, sign in to your PayPal Business account manually and confirm you are on the **Manage Users** page where the **Add User** button is visible.
 3. **Select Your Account Country**:
    - In the **Account** dropdown, choose the country matching your PayPal Business account: **Mexico**, **Philippines**, **Australia**, **USA**, or **United Kingdom (UK)**.
 4. **Configure Optional Settings**:
    - **MX / PH / AU**: Optionally enter an alphanumeric **User ID Prefix** (for example `member`). Leave empty for a random 9-character ID.
    - **USA / UK**: Leave **Gmail Dot Retry** checked if you want `@gmail.com` / `@googlemail.com` duplicates retried automatically.
-   - **UK Only**: Keep **Auto-Login (UK)** checked for session recovery; optionally enter `UK Creds (Optional)` in `email:password` or `email:password:2FA` format.
+   - **Auto-Login & Creds (UK & USA)**: Keep **Auto-Login (UK / USA)** checked for session recovery and throttle re-login; optionally check **Save Login (AES Local)** for 256-bit encrypted persistence across restarts and enter `PayPal Creds (Optional)` in `email:password` or `email:password:2FA` format (or sign in normally on PayPal once for passive credential capture).
 5. **Paste Your Email List**:
    - Paste one email address per line into **Email List**.
    - Check the **LIVE STATUS** box to confirm **Total** and **Remaining** match your valid email count.

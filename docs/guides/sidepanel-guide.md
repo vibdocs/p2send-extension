@@ -7,7 +7,7 @@ draft: false
 
 # Side Panel Guide (`sidepanel.html`)
 
-**Overview:** The Chrome Side Panel is the primary workspace for configuring, running, and monitoring **p2 send (`v3.0.3`)**.
+**Overview:** The Chrome Side Panel is the primary workspace for configuring, running, and monitoring **p2 send (`v3.0.4`)**.
 
 **Location:** Click the **p2 send** icon in the Chrome toolbar to open the Side Panel beside your browser tab.
 
@@ -15,7 +15,7 @@ draft: false
 
 ## 1. Topbar & License Strip
 
-- **Topbar**: Displays the extension icon, **p2 send**, and version **`v3.0.3`**.
+- **Topbar**: Displays the extension icon, **p2 send**, and version **`v3.0.4`**.
 - **License Gate (when locked)**: Enter your LicenX key or click **Paste**, then click **Activate License**. See [License Activation](../getting-started/activation.md).
 - **Status Strip (when verified)**:
   - **VERIFIED** badge + **IDLE MODE** / **RUNNING** badge.
@@ -24,9 +24,10 @@ draft: false
 
 ---
 
-## 2. Workspace Navigation (`Dashboard | Logs`)
+## 2. Workspace Navigation (`Dashboard | Stats | Logs`)
 
 - **Dashboard**: Shows all automation controls, **LIVE STATUS** cards, and **Keep-Alive (1.5m)**.
+- **Stats**: Shows permanent lifetime statistics (**Attempted**, **Sent**, **Failed**, **Rate %**), current active batch status, per-account totals (`UK`, `USA`, `MX`, `PH`, `AU`), and up to `30` recent batch run sessions that remain saved even after completed emails leave **Email List** or a batch finishes (until **Reset Stats** is clicked).
 - **Logs**: Shows saved execution history, UI alerts, and PayPal network errors, with a red counter pill showing total `error` + `warn` entries. See [Logs & Root Diagnostics](logs-and-diagnostics.md).
 
 ---
@@ -52,8 +53,8 @@ draft: false
 | Button | Behavior |
 | :--- | :--- |
 | **Open Users Page** | Navigates the active Chrome tab to `https://www.paypal.com/businessmanage/users` |
-| **▶ Start** | Verifies your license, validates **Email List**, saves progress, and begins processing from the top of the list |
-| **⏯ Resume** | Enabled whenever unsent emails remain in storage; continues from the remaining queue while preserving your `Total` and `Failed` counts (and applying any paused edits to **Account**, **User ID Prefix**, **Delay (s)**, **Refresh**, or **Email List**) |
+| **▶ Start** | Verifies your license, validates **Email List**, saves progress, auto-opens `https://www.paypal.com/businessmanage/users/` if the active tab is elsewhere, and begins processing from the top of the list |
+| **⏯ Resume** | Enabled whenever unsent emails remain in storage; auto-opens `https://www.paypal.com/businessmanage/users/` if needed, applies paused control/list edits, and continues cleanly while preserving your existing `Sent` and `Failed` counts |
 | **■ Stop** | Stops automation safely, saves remaining emails and progress, and switches the badge back to **IDLE MODE** |
 
 ---

@@ -7,7 +7,7 @@ draft: false
 
 # Troubleshooting
 
-Use the **Logs** tab (**Dashboard | Logs**) to inspect exact **UI Error** and **Network Error** details for any failed or skipped invitation, or click **Copy All Logs** to share diagnostics with support.
+Use the **Logs** tab (**Dashboard | Stats | Logs**) to inspect exact **UI Error** and **Network Error** details for any failed or skipped invitation, or click **Copy All Logs** to share diagnostics with support.
 
 ---
 
@@ -16,10 +16,9 @@ Use the **Logs** tab (**Dashboard | Logs**) to inspect exact **UI Error** and **
 - **What the extension did**: Stopped immediately before filling wrong-country address/state data or entering the wrong permission wizard.
 - **How to resolve**: Switch **Account** (and optionally **User ID Prefix**, **Delay (s)**, **Refresh**, or **Email List**) in the Side Panel to match PayPal's country, then click **⏯ Resume**. Your updated settings are applied directly and your existing **Sent** counter stays preserved.
 
-## Badge Resets to `IDLE MODE` Outside PayPal (`Open PayPal Manage Users page first.`)
-- **What happened**: You clicked **▶ Start** or **⏯ Resume** while the active tab was not on `https://www.paypal.com/businessmanage/users`.
-- **What the extension did**: Automatically returned the badge to **IDLE MODE** without losing saved progress.
-- **How to resolve**: Click **Open Users Page** (or switch to your logged-in PayPal Manage Users tab) and click **▶ Start** or **⏯ Resume** again.
+## Starting or Resuming Outside Manage Users (`Open PayPal Manage Users page first.` / Auto-Navigation)
+- **Normal behavior**: When you click **▶ Start** or **⏯ Resume** from another PayPal page (such as `/mep/dashboard` or `/activities`) or any unrelated browser tab, **p2 send** saves your batch settings, navigates that active tab automatically to `https://www.paypal.com/businessmanage/users/`, and starts sending automatically as soon as Manage Users finishes loading.
+- **If `Open PayPal Manage Users page first.` still appears**: That tab was already on `/businessmanage/users` before the page script attached (or the tab could not be updated). Reload the PayPal tab once (or click **Open Users Page**) and click **▶ Start** or **⏯ Resume** again.
 
 ## Automation Stops on User Info Step (`Form incomplete/invalid` or `PayPal validation error after Continue`)
 - **What happened**: One or more fields on PayPal's **Add a user** modal failed validation (for example, `State/territory: Required Information.`) or PayPal rejected **Continue** without opening the Permissions screen.
@@ -61,9 +60,9 @@ Use the **Logs** tab (**Dashboard | Logs**) to inspect exact **UI Error** and **
 - **How to resolve**: Enable **Auto-Login (UK / USA)** (or increase **Delay (s)** to `12`–`20`s for large batches) so PayPal's burst throttle triggers an automatic session reset instead of skipping emails; check **Logs** for API/network errors and click **⏯ Resume** if stopped.
 
 ## `UK` or `USA` Developer Invite Shows `We’re unable to process this request. Please try again later.` (`HTTP 429`)
-- **What happened**: PayPal's Developer invite endpoint (`POST /businessmanage/users/api/v1/developer`) hit a rate limit after sending multiple invites in a short window.
+- **What happened**: PayPal's Developer invite endpoint (`POST /businessmanage/users/api/v1/developer`) or Manage Users page hit a rate limit after sending multiple invites in a short window — either inside the invite modal or as a full-page Manage Users error banner where the **Add User** button is hidden.
 - **What the extension did**:
-  1. Logged exact UI + `HTTP 429` diagnostics in **Logs** and ran `1` clean page reload retry preserving the target email.
+  1. Logged exact UI + `HTTP 429` diagnostics in **Logs** (detecting the `"unable to process"` banner both inside dialogs and on the blank Manage Users page without stopping with `Add user button not found`) and ran `1` clean page reload retry preserving the target email.
   2. On persistent throttle: if **Auto-Login (UK / USA)** is active (and within the `3`-cycle limit), reset the session via `/signout` -> `/signin` with the full email list preserved; otherwise fell back to an automatic interruptible cooldown (`75s` -> clean reload `1/2`, then `120s` -> clean reload `2/2`, `0` Skipped added).
 - **How to resolve**: Keep **Auto-Login (UK / USA)** enabled or let the built-in cooldown finish (or wait `2–3` minutes before clicking **⏯ Resume** if retries stopped), and consider setting **Delay (s)** to `15`–`25` seconds for larger batches.
 
@@ -72,6 +71,14 @@ Use the **Logs** tab (**Dashboard | Logs**) to inspect exact **UI Error** and **
 - **How the extension behaves**:
   - **App Approval / Missing-TOTP 2FA / CAPTCHA (`awaiting_manual_signin`)**: **p2 send** pauses safely without erasing your queue (`jobAutoResume` remains armed up to `15` minutes in-page; background `tabs.onUpdated` checks up to `5` minutes). As soon as you complete sign-in manually and PayPal loads `/mep/dashboard`, **p2 send** automatically navigates back to `/businessmanage/users/` and resumes your queue (or you can click **⏯ Resume** anytime).
   - **Rejected Password / Invalid Base32 Secret (`fatal`)**: Disarms Auto-Login cleanly with your remaining **Email List** intact; update or click **Clear** on **PayPal Creds (Optional)**, sign in manually, and click **⏯ Resume**.
+
+## Unexpected PayPal Page Reload Mid-Batch (`UnexpectedReloadRescue` / `Paused • Run Guard`)
+- **What happened**: PayPal reloaded or navigated back to **Manage Users** unexpectedly between **Developer Next** and **Invite** while your batch was still active (`jobRunActive`).
+- **What the extension did**:
+  1. Kept your queue protected under **Active-Run Lease** (**Keep-Alive** shows `Paused • Run Guard` so `1.5m` idle Keep-Alive refreshes never overwrite your run).
+  2. Automatically waited for **Manage Users** + **Add User** readiness and resumed up to **`2` consecutive unexpected reloads** in the current Chrome session (`🔄 Detected unexpected PayPal page reload while running (1/2)...`).
+  3. If more than `2` consecutive unexpected reloads happened while **Auto-Login (UK / USA)** was enabled (within attempt limits), handed off to PayPal session recovery; otherwise stopped cleanly (`Stopped after 2 unexpected PayPal reloads`), preserved your remaining **Email List**, and reset the badge honestly to **IDLE MODE**. (Restarting Chrome clears the temporary active-run session so abandoned queues never auto-start on boot.)
+- **How to resolve**: Let the automatic rescue (`1/2`, `2/2`) finish without clicking **■ Stop**, or click **⏯ Resume** if **p2 send** stopped at the `2`-reload safety limit.
 
 ## License Activation or Clipboard Paste Issues
 - **`Clipboard access blocked — press Ctrl+V to paste.`**: Click inside **License Key** and paste with `Ctrl+V`.

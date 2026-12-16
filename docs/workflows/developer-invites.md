@@ -11,7 +11,7 @@ draft: false
 
 **Requirements:**
 - Active LicenX license (`VERIFIED`).
-- Logged-in PayPal Business **Manage Users** page (`https://www.paypal.com/businessmanage/users`).
+- Logged-in PayPal Business account (clicking **▶ Start** or **⏯ Resume** opens `https://www.paypal.com/businessmanage/users/` automatically if not already open).
 - **Account** set to **USA** or **United Kingdom (UK)**.
 
 ---
@@ -22,8 +22,8 @@ draft: false
 2. **Open Developer Invite**:
    - **USA**: Clicks **Add User** and selects the **Developer** invite option.
    - **UK**: Clicks **Add User**, selects the Developer radio option, verifies it is selected, and clicks **Continue** / **Next** to reach **Invite your developer**.
-3. **Fill Email & Protocol Checkbox**: Enters the target email, checks the developer connection authorization checkbox, and verifies it is checked.
-4. **Submit & Monitor Outcome**: Clicks **Invite** and monitors PayPal's modal for confirmation, alerts, or spinning hangs:
+3. **Fill Email & Protocol Checkbox**: Enters the target email, checks the developer connection authorization checkbox, and verifies it is checked (on both **UK** and **USA**, automation stops safely before clicking **Invite** if the consent checkbox cannot be verified checked).
+4. **Submit & Monitor Outcome**: Clicks **Invite** (verifying the click transitioned the modal/button and performing 1 clean re-click if PayPal dropped the first click) and monitors PayPal's modal & network state for confirmation, alerts, modal spinners, or `>15s` pending API request hangs:
    - **Success (`"We've emailed an invitation to your developer"`)**: Increments **Sent**, removes the email from the remaining list, and **keeps the `"Done"` confirmation popup visible** on screen throughout your **Delay (s)** wait. On the final email of the batch, the `"Done"` popup stays open for your inspection.
    - **`Duplicate Email` + `Gmail Dot Retry` ON**: For `@gmail.com` / `@googlemail.com` addresses, tries up to **`3`** dot-inserted local-part variants (for example `john.doe@gmail.com`) directly inside the open modal without touching non-Gmail domains (`Yahoo`, `Outlook`, `Zoho`, `Yandex`, custom domains).
    - **Stuck / Throttle Pre-Reload & Auto Re-Login (`15s` spinner / `20s` timeout / `HTTP 429`)**: First dismisses the open modal, preserves the active email (`0` skips), and reloads PayPal **Manage Users** once cleanly (`ThrottleReload`). If the same email remains throttled after the reload while **Auto-Login (UK / USA)** is enabled (`max 3` per batch with a `45s` loop guard), **p2 send** preserves your entire remaining email list, signs out via `https://www.paypal.com/signout`, and opens `https://www.paypal.com/signin` for a fresh session (`ThrottleRelogin`) instead of burning valid emails. When **Auto-Login** is off (or retry limits are reached), `HTTP 429` waits an interruptible `75s` / `120s` cooldown and persistent non-`429` errors skip cleanly (`Skipped`).

@@ -17,8 +17,8 @@ draft: false
    - Remaining unsent emails, `Total`, `Sent`, and `Failed` counts remain saved in extension storage.
 2. While paused (optional):
    - You can change **Account**, **User ID Prefix**, **Delay (s)**, **Refresh**, or edit the remaining lines in **Email List**.
-3. Click **⏯ Resume** when ready to continue.
-   - **p2 send** applies your updated settings and continues from the remaining list while keeping your original **Total** and **Failed** (`Skipped`) counts intact.
+3. Click **⏯ Resume** when ready to continue (from `Manage Users` or any other browser page — if `https://www.paypal.com/businessmanage/users/` is not open in the active tab, **p2 send** opens it automatically before resuming).
+   - **p2 send** applies your updated settings and continues from the remaining list while keeping your original **Total**, **Sent**, and **Failed** (`Skipped`) counts intact.
 
 > [!NOTE]
 > Clicking **▶ Start** (instead of **⏯ Resume**) starts a brand-new batch and resets **Total**, **Sent**, and **Failed** counters for the new list.

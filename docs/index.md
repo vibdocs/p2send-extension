@@ -4,9 +4,9 @@ description: End-user guide for the p2 send Chrome extension, covering installat
 order: 1
 ---
 
-# p2 send — User Documentation (`v3.0.3`)
+# p2 send — User Documentation (`v3.0.4`)
 
-**p2 send** is a Chrome browser extension (`Manifest V3`) that automates adding users and sending Developer API invitations inside **PayPal Business Manage Users** (`https://www.paypal.com/businessmanage/users`).
+**p2 send** is a Chrome browser extension (`Manifest V3`) that automates adding users and sending Developer API invitations inside **PayPal Business Manage Users** (`https://www.paypal.com/businessmanage/users/`).
 
 ---
 
@@ -14,8 +14,8 @@ order: 1
 
 | Section | What You Will Find | Start Here |
 | :--- | :--- | :--- |
-| **Getting Started** | Browser requirements, installation, first-time setup, and license activation | [Getting Started](getting-started/index.md) |
-| **User Guides** | Side Panel layout, `LIVE STATUS` cards, `Logs` & root diagnostics, and UK Session Recovery | [User Guides](guides/index.md) |
+| **Getting Started** | Browser requirements, Windows CLI & manual installation, first-time setup, and license activation | [Getting Started](getting-started/index.md) |
+| **User Guides** | Side Panel (`Dashboard \| Stats \| Logs`), `LIVE STATUS` cards, permanent statistics, `Logs` & root diagnostics, and UK/USA Session Recovery | [User Guides](guides/index.md) |
 | **Workflows** | Step-by-step guides for `MX / PH / AU`, `USA / UK` Developer invites, and `Resume` | [Workflows](workflows/index.md) |
 | **Settings** | Every toggle, timer, prefix, and storage behavior explained | [Settings](settings/index.md) |
 | **Help & Support** | Verified error messages, troubleshooting, FAQ, and known limitations | [Help & Troubleshooting](help/index.md) |
@@ -29,15 +29,15 @@ order: 1
 | **Mexico** | Standard **Add a user** wizard | Country mismatch guard, auto-filled MX profile/address/state, optional `User ID Prefix`, Step 5 **Developer options** (`Access APIs and developer support site`) |
 | **Philippines** | Standard **Add a user** wizard | Country mismatch guard, auto-filled PH profile/address/state, optional `User ID Prefix`, Step 5 **Developer options** (`Access APIs and developer support site`) |
 | **Australia** | Standard **Add a user** wizard | Country mismatch guard, auto-filled AU profile/address/state, optional `User ID Prefix`, Step 5 **Developer options** (`Access APIs and developer support site`) |
-| **USA** | **Developer** invite modal | Direct developer invite, `Gmail Dot Retry` (up to `3` variants), `15s`/`20s` stuck-invite auto-skip, `3`-skip safety stop, `Delay (s)` `"Done"` popup hold |
-| **United Kingdom (UK)** | **Developer** invite modal | Direct developer invite, `Gmail Dot Retry`, `15s`/`20s` stuck-invite auto-skip, `3`-skip safety stop, `Delay (s)` `"Done"` popup hold, **Auto-Login (UK)** session recovery |
+| **USA** | **Developer** invite modal | Direct developer invite, `Gmail Dot Retry` (up to `3` variants), `15s`/`20s` stuck-invite retry/auto-skip, `3`-skip safety stop, `Delay (s)` `"Done"` popup hold, **Auto-Login (UK / USA)** + **Save Login (AES Local)** session recovery |
+| **United Kingdom (UK)** | **Developer** invite modal | Direct developer invite, `Gmail Dot Retry`, `15s`/`20s` stuck-invite retry/auto-skip, `3`-skip safety stop, `Delay (s)` `"Done"` popup hold, **Auto-Login (UK / USA)** + **Save Login (AES Local)** session recovery |
 
 ---
 
 ## Key Capabilities at a Glance
 
-- **Chrome Side Panel Workspace**: Stays open beside your PayPal tab with a clean Light Theme and compact controls.
-- **Live Telemetry (`LIVE STATUS`)**: Real-time **Total**, **Sent**, **Failed**, and **Remaining** cards with a split progress bar.
+- **Chrome Side Panel Workspace**: Stays open beside your PayPal tab with a clean Light Theme, **Dashboard | Stats | Logs** navigation, and automatic Manage Users navigation whenever **▶ Start** or **⏯ Resume** is clicked from another tab.
+- **Live Telemetry (`LIVE STATUS`) & Permanent `Stats` Tab**: Real-time **Total**, **Sent**, **Failed**, and **Remaining** cards preserving `Sent` progress across **Resume** / **Auto-Refresh**, plus permanent **Stats** KPIs (`Attempted`, `Sent`, `Failed`, `Rate %`), per-account totals, and recent batch history (`<= 30` runs).
 - **Persistent Logs & Root Diagnostics**: Dedicated **Logs** tab recording up to `300` entries with exact PayPal UI alerts and background network errors, plus **Copy All Logs** and **Clear Logs**.
-- **Session Protection**: Built-in **Keep-Alive (1.5m)** refreshes idle PayPal tabs safely, and **Auto-Login (UK)** recovers interrupted UK sessions.
+- **Session & Run Protection**: Built-in **Keep-Alive (1.5m)** refreshes idle PayPal tabs safely, auto-clicks `"Need more time?"` **Stay Logged In** prompts, shields active queues under **Active-Run Lease** (`Paused • Run Guard` + `<= 2` unexpected reload self-rescue), and **Auto-Login (UK / USA)** recovers interrupted or throttled sessions cleanly.
 - **License Gate**: Protected by **LicenX** activation with one-click clipboard **Paste**, **Verify**, and **Logout**.
