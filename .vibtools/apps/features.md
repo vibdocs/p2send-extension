@@ -1,6 +1,6 @@
 # p2 send — PayPal Business User & Developer Automation
 
-**p2 send v3.0.4 · Google Chrome Manifest V3 + Isolated Windows CDP Launcher**
+**p2 send v3.0.5 · Google Chrome Manifest V3 + Isolated Always-Live Windows CDP Launcher**
 
 Automate PayPal Business **Manage Users** and **Developer** invitations directly from the Chrome Side Panel with real-time error diagnostics, automatic session recovery, persistent invite analytics, and profile-safe Windows CLI deployment.
 
@@ -12,7 +12,7 @@ Automate PayPal Business **Manage Users** and **Developer** invitations directly
 - **Session & Encrypted Vault Auto-Recovery (`UK` / `USA`):** Race-safe `/uk/home` -> `/signin/` routing via `chrome.runtime.onConnect`, passive `/signin` capture, Chrome Password Manager autofill support, optional WebCrypto 256-bit `AES-GCM` local vault persistence (**Save Login (AES Local)**; **Clear** purges RAM + disk), Base32 TOTP 2FA auto-fill with accurate `2FA` vs `CAPTCHA` disambiguation, One Touch (`#slLanding`) bypass, and non-destructive `awaiting_manual_signin` (`15m` window) pausing -> `/mep/dashboard` auto-resume.
 - **Dashboard, Stats, Persistent Logs & Topbar Help:** Compact light-themed Side Panel featuring card-wise **LIVE STATUS** counters (`Total | Sent | Failed | Remaining`) that preserve `Sent` counts across pauses/refreshes, **`Dashboard | Stats | Logs`** navigation with lifetime KPIs + per-account totals + `<= 30` session history (**Reset Stats**), persistent `jobLogs` with passive `MAIN`-world network error capture, `Delay (s)` `"Done"` confirmation popup hold, and a one-click topbar **Help** documentation icon.
 - **Commercial Security & Session Keep-Alive:** Protected by **LicenX** verification (`Start`/`Resume` gate + one-click Clipboard **Paste** button) and `1.5m` idle PayPal Keep-Alive alarms (strictly guarded against interrupting active runs).
-- **One-Command Windows Deployment:** Installs via `irm "https://get.vib.tools/p2-send" | iex` into `%LOCALAPPDATA%\VibTools\p2-send` with a standalone Rust CDP launcher (`launcher.exe`), isolated Chrome `--user-data-dir`, Desktop `p2 send.lnk` shortcut, and profile-preserving upgrades.
+- **Always-Live Chrome Runner & Smart Auto-Chrome CLI:** Installs via `irm "https://get.vib.tools/p2-send" | iex` (auto-installing Google-signed Chrome if missing), wraps the extension icon for `p2 send.lnk`, and launches isolated Chrome with anti-throttling/occlusion flags plus a silent detached Always-Live helper (`launcher.exe --daemon`, Win32 Named Mutex + `SetThreadExecutionState` + `10s` MV3 Service Worker CDP keep-alive + extension auto-heal + clean exit on Chrome close) so batches stay unthrottled even while Chrome is minimized.
 
 ## Quick Install (Windows PowerShell)
 

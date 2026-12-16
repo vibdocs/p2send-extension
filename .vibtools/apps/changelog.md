@@ -1,8 +1,18 @@
 # Release Changelog
 
+## v3.0.5 (2026-12-16)
+
+**Latest stable Chrome release & Always-Live Windows CDP Launcher (`v3.0.5`)**
+
+- **Added:** **Always-Live Background Engine (`launcher.exe --daemon`)** — `#![windows_subsystem = "windows"]` eliminates console flash on Desktop shortcut clicks; Chromium anti-throttling/occlusion flags (`--disable-background-timer-throttling`, `--disable-backgrounding-occluded-windows`, `--disable-renderer-backgrounding`, `--disable-features=CalculateNativeWinOcclusion,IntensiveWakeUpThrottling`) keep timers unthrottled while Chrome is minimized or occluded (`maxGapMs=112ms` vs `1000ms–60000ms` throttling); Win32 `SetThreadExecutionState` prevents host OS sleep during active runs, Named Mutex enforces a single profile daemon with non-destructive active-session shortcut clicks, `10s` CDP heartbeat keeps MV3 `background.js` alive without visual debugging banners and auto-heals missing unpacked targets, and `--daemon` exits cleanly (`~471ms`) when Chrome closes.
+- **Added:** **Smart Auto-Chrome & Shortcut Icon Installer (`installer.ps1`)** — Automatically detects missing Chrome on fresh Windows/RDP hosts, downloads Google-signed official Google Chrome (`dl.google.com`, `Google LLC` Authenticode signature + `300 MB` limit), builds crisp `bin\p2send.ico` for `p2 send.lnk`, and enforces fail-closed `-PassThru` / `HasExited` startup verification.
+- **Docs:** Updated end-user documentation (`docs/`) and Vib Apps manifests cleanly to `v3.0.5`.
+
+[Download v3.0.5 ZIP](https://dl.vib.tools/extension/p2-send/v3.0.5/p2-send-v3.0.5-chrome.zip) · **SHA256:** `fd992123ce44c531674d7ae9dd4ec8a1aea7732bb9b51703c4f0f01004e1e6ba`
+
 ## v3.0.4 (2026-12-16)
 
-**Latest stable Chrome release & Windows automated installer**
+**Deprecated — superseded by `v3.0.5` Always-Live Windows CDP background runner & Auto-Chrome installer**
 
 - **Added:** Topbar **Help** documentation icon (`#helpDocsLink` -> `https://docs.vib.tools/p2-send/`) accessible across both the License screen and main Control Deck.
 - **Added:** Persistent **`Dashboard | Stats | Logs`** navigation and serialized `jobStats` ledger tracking cumulative `Attempted`, `Sent`, `Failed`, `Success %`, per-account totals, and recent sessions (`<= 30`, with explicit **Reset Stats**), plus `Sent` counter continuity across pauses, `Resume`, and `Auto-Refresh`.

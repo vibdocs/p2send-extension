@@ -7,7 +7,7 @@ draft: false
 
 # System Requirements
 
-Before installing and running **p2 send (`v3.0.4`)**, verify that your environment meets these requirements:
+Before installing and running **p2 send (`v3.0.5`)**, verify that your environment meets these requirements:
 
 | Requirement | Details |
 | :--- | :--- |

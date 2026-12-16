@@ -4,7 +4,7 @@ description: End-user guide for the p2 send Chrome extension, covering installat
 order: 1
 ---
 
-# p2 send — User Documentation (`v3.0.4`)
+# p2 send — User Documentation (`v3.0.5`)
 
 **p2 send** is a Chrome browser extension (`Manifest V3`) that automates adding users and sending Developer API invitations inside **PayPal Business Manage Users** (`https://www.paypal.com/businessmanage/users/`).
 
