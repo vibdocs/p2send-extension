@@ -1,23 +1,23 @@
 ---
-title: UK Session Recovery
-description: How Auto-Login (UK / USA), session & optional AES-GCM encrypted PayPal Creds, Base32 2FA TOTP, and CAPTCHA safety pauses recover interrupted sessions.
+title: UK, USA, NZ & CA Session Recovery
+description: How Auto-Login (UK / USA / NZ / CA), session & optional AES-GCM encrypted PayPal Creds, Base32 2FA TOTP, and CAPTCHA safety pauses recover interrupted sessions.
 order: 4
 draft: false
 ---
 
-# UK Session Recovery
+# Session Auto-Recovery (`UK`, `USA`, `New Zealand`, `Canada`)
 
-**Overview:** When running **United Kingdom (UK)** or **USA** Developer invites, PayPal sessions can expire mid-batch. **Auto-Login (UK / USA)** automatically pauses, recovers your session, and resumes your remaining email queue.
+**Overview:** When running **United Kingdom (UK)**, **USA**, **New Zealand (NZ)**, or **Canada (CA)** automations, PayPal sessions can expire mid-batch (or throttle on `UK`/`USA`). **Auto-Login (UK / USA / NZ / CA)** automatically pauses, recovers your session without losing or overwriting your active country mode (`NZ` and `CA` stay `newzealand`/`canada`), and resumes your remaining email queue.
 
-**Location:** Open the **Settings** tab in the Side Panel (`Dashboard | Stats | Logs | Settings`); the **Session & Developer Recovery** card expands automatically whenever **Account** is set to **USA** or **United Kingdom (UK)**.
+**Location:** Open the **Settings** tab in the Side Panel (`Dashboard | Stats | Logs | Settings`); the **Session & Developer Recovery** card expands automatically whenever **Account** is set to **United Kingdom (UK)**, **USA**, **New Zealand (NZ)**, or **Canada (CA)** (**Gmail Dot Retry** appears for `USA` and `UK` only).
 
 ---
 
 ## Two Recovery Modes
 
 ### 1. Tier 1 — Manual Re-Login Auto-Resume (No Password Needed)
-- Leave **PayPal Creds (Optional)** blank and keep **Auto-Login (UK / USA)** checked.
-- If PayPal logs out or redirects to a sign-in page, **p2 send** saves your remaining queue (`jobAutoResume`) and waits for you to sign in manually.
+- Leave **PayPal Creds (Optional)** blank and keep **Auto-Login (UK / USA / NZ / CA)** checked.
+- If PayPal logs out or redirects to a sign-in page (including mid-run on **New Zealand** / **Canada** Add User, Continue, Permissions, or Step 6), **p2 send** saves your remaining queue (`jobAutoResume` + exact active country mode) and waits for you to sign in manually.
 - As soon as you finish logging back in and land on PayPal **Manage Users**, automation resumes automatically.
 
 ### 2. Tier 2 — Session + Encrypted Vault Auto-Login + Optional 2FA TOTP
@@ -25,7 +25,7 @@ draft: false
   - `email:password`
   - `email:password:2FA_TOTP_SECRET` (Base32 TOTP secret for automatic 6-digit authenticator code generation)
 - Keep **Save Login (AES Local)** checked to persist credentials across browser restarts using 256-bit WebCrypto **AES-GCM** encryption (`ukSavedCredsEnc` in `chrome.storage.local` — plaintext passwords are never saved to disk), or uncheck it to keep credentials strictly in browser RAM (`chrome.storage.session`) only.
-- When PayPal throttles Developer invites (`15s` default spinner hang or `HTTP 429` persisting across `1` clean page reload) while **Auto-Login (UK / USA)** is enabled, **p2 send** preserves all queued emails, navigates through `https://www.paypal.com/signout` (automatically hopping from PayPal's logged-out public homepage `/uk/home` or `/us/home` straight to `https://www.paypal.com/signin/`), signs back in (up to `3` cycles by default, configurable `0–5` in **Settings**, with a `45s` loop guard and automatic reset after `3` consecutive successful invites), and resumes on **Manage Users**.
+- When PayPal expires a session on `/signin/` or a logged-out homepage (`/uk/home`, `/us/home`, `/nz/home`, `/ca/home`)—or throttles `UK`/`USA` Developer invites across `1` clean reload—while **Auto-Login (UK / USA / NZ / CA)** is enabled, **p2 send** preserves all queued emails and your exact country mode, signs back in cleanly (`/mep/dashboard` -> `/businessmanage/users/`), and resumes automatically. Ordinary form-validation errors on a logged-in page still stop safely without triggering fake logouts.
 - 2-step PayPal sign-in screens (`#email` -> **Next** -> `#password`) retain your email automatically across steps when passively saving credentials.
 - Click **Clear** anytime to wipe credentials immediately from both RAM and the encrypted local vault.
 

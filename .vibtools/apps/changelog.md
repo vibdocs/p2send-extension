@@ -1,8 +1,17 @@
 # Release Changelog
 
+## v3.0.9 (2026-12-18)
+
+**Latest stable Chrome release (`v3.0.9` — `New Zealand (NZ)` & `Canada (CA)` Invite Workflows, Mid-Run Auto-Login `accountType` Preservation & `7`-Country `Stats`)**
+
+- **Added:** **`New Zealand (NZ)` & `Canada (CA)` PayPal Business Automation (`M45` — `15` Regional Origins)** — Added `New Zealand (NZ)` (`newzealand`, `4`-digit NZ postcodes) and `Canada (CA)` (`canada`, matched province-postcode pools) across the Side Panel (`#accountType`), `15`-origin host injection (adding `paypal.co.nz`), `paypal_only` PAC routing (`paypal.ca` & `paypal.co.nz`), `MX / PH / AU / NZ / CA` `User ID Prefix`, unified Step 5 (`permission_API_ACCESS`) / Step 6 (`"You added a user"`) completion while keeping Australia's `handle-add-user` cleanly isolated, and a `7`-country `Stats` breakdown (`UK`, `USA`, `MX`, `PH`, `AU`, `NZ`, `CA`).
+- **Improved:** **`UK / USA / NZ / CA` Auto-Login Session Preservation (`M45`)** — Preserves the exact active `accountType` (`uk`, `usa`, `newzealand`, or `canada`) across Watchdog public-home routing, mid-flow `/signin/` session-expiry auto-recovery, and post-refresh auto-resume, while keeping `Gmail Dot Retry` strictly restricted to `UK` and `USA` Developer flows.
+
+[Download v3.0.9 ZIP](https://dl.vib.tools/extension/p2-send/v3.0.9/p2-send-v3.0.9-chrome.zip) · **SHA256:** `7e089fc1cb9dd3f27df83b7702ded55c8f373c79d090394a3a31ed5c5620906f`
+
 ## v3.0.8 (2026-12-17)
 
-**Latest stable Chrome release (`v3.0.8` — Universal Auto-Detect Proxy Bridge `AUTO · HTTP · SOCKS5 user:pass`, Geo-Probe Reliability & Accurate `USED` Counter)**
+**Deprecated — superseded by `v3.0.9` `New Zealand (NZ)` & `Canada (CA)` Invite Workflows, Mid-Run Auto-Login `accountType` Preservation, and `7`-Country `Stats`**
 
 - **Added:** **RAM-Token Loopback Proxy Bridge in Always-Live Runner (`M43` — Rebuilt `launcher.exe`)** — Upgraded `launcher.exe --daemon` (`481,792` B, SHA-256 `694a6132031a11c053c75b50eac15016f92ce67db80a22c3ac519bf3fd8f82e4`) with an in-memory `RtlGenRandom` `256`-bit token-protected local bridge (`127.0.0.1:0` `/__p2send_bridge` `403` + `Proxy-Authorization` `407` guards), CDP `awaitPromise` injection into `chrome.storage.session["p2sendLauncherBridge"]` (`0` plaintext secrets on disk), `AUTO` upstream protocol detection (`HTTP`, `HTTPS CONNECT`, remote-DNS `SOCKS5 user:pass`, `SOCKS4a`), `10s` network timeouts, and clean shutdown when Chrome closes.
 - **Improved & Fixed:** **Universal `AUTO` Proxy Engine, Multi-Provider Geo Probes & Honest `USED` Telemetry (`M43`)** — Updated `proxy-manager.js` and Proxy UI (`#proxyFormatHint` `AUTO · HTTP · SOCKS5`, bare `ip:port:user:pass` & `socks5://user:pass@` preview acceptance without false red errors, `DETECTED` scheme & `BRIDGE` badges), expanded Geo probes (`ipinfo.io`, `ipwho.is`, `get.geojs.io`, `free.freeipapi.com` + `*.freeipapi.com` PAC parity), normalized HTTPS-to-proxy `CONNECT` handling, removed premature `AbortError`/`>=2` loop breaks, and eliminated double/dead-probe `USED` counter inflation.

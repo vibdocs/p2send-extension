@@ -14,7 +14,7 @@ draft: false
 ## Screen Hierarchy
 
 ```text
-p2 send v3.0.8 Topbar (Logo + Title + Version + Country SVG Flag Pill + Help Link)
+p2 send v3.0.9 Topbar (Logo + Title + Version + Country SVG Flag Pill + Help Link)
  ├── License Gate (shown when LOCKED)
  │    ├── License Key input + Paste button
  │    ├── Status message + Activate License button
@@ -25,7 +25,7 @@ p2 send v3.0.8 Topbar (Logo + Title + Version + Country SVG Flag Pill + Help Lin
       │
       ├── Dashboard Tab (Clean Execution View)
       │    ├── Status Strip: [VERIFIED] [IDLE MODE / RUNNING] | [Verify] [Logout]
-      │    ├── Account selector (Mexico, Philippines, Australia, USA, United Kingdom (UK))
+      │    ├── Account selector (Mexico, Philippines, Australia, New Zealand (NZ), Canada (CA), USA, United Kingdom (UK))
       │    ├── Email List textarea + inline progress summary
       │    ├── Active Settings Summary chip row (Prefix/Account config, Delay, Refresh, Keep-Alive, Active Proxy + [⚙ Settings] shortcut)
       │    ├── Open Users Page button
@@ -38,7 +38,7 @@ p2 send v3.0.8 Topbar (Logo + Title + Version + Country SVG Flag Pill + Help Lin
       │    ├── Toolbar: Overall Statistics title + [Reset Stats] button
       │    ├── Overall KPI Cards: [ Attempted ] [ Sent ] [ Failed ] [ Rate % ] + Total Runs
       │    ├── Current Batch live summary
-      │    ├── By Account breakdown (UK, USA, MX, PH, AU)
+      │    ├── By Account breakdown (UK, USA, MX, PH, AU, NZ, CA)
       │    └── Recent Sessions history list (up to 30 batches across completed/stopped/running runs)
       │
       ├── Logs Tab
@@ -49,7 +49,7 @@ p2 send v3.0.8 Topbar (Logo + Title + Version + Country SVG Flag Pill + Help Lin
       └── Settings Tab (Sub-Tabs: [ General ] | [ Proxy ])
            ├── General Sub-Page
            │    ├── Batch & Timing: User ID Prefix, Delay (s), Refresh, Keep-Alive (1.5m)
-           │    ├── Session & Developer Recovery (auto-collapses on MX / PH / AU; shown on USA & UK): Auto-Login (UK / USA), Save Login (AES Local), PayPal Creds (Optional) + [Clear], Gmail Dot Retry
+           │    ├── Session & Developer Recovery (auto-collapses on MX / PH / AU; Auto-Login shown on USA, UK, NZ, CA; Gmail Dot Retry shown on USA & UK only): Auto-Login (UK / USA / NZ / CA), Save Login (AES Local), PayPal Creds (Optional) + [Clear], Gmail Dot Retry
            │    └── Safety & Retry Limits (6 bounded inputs with compact inline range tags): Max Skips (1-10), Dot Retries (0-5), Relogin Cap (0-5), 429 Retries (1-4), Spinner Wait (10-30s), Manual Login (5-30m)
            ├── Proxy Sub-Page
            │    ├── Network & Proxy: Use Proxy, WebRTC Leak Guard, Rotation Mode, Traffic Scope, Analysis Bar (Total / Live / Invalid / Used), Universal Proxy List (AUTO · HTTP · SOCKS5, AES-GCM stored at rest), Clickable Health List (Protocol/Bridge badges + red Invalid highlight + Live Geo), [Test IP] [Test All] [Next IP] [Clear], Status line

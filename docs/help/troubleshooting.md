@@ -34,8 +34,8 @@ Use the **Logs** tab (**Dashboard | Stats | Logs | Settings**) to inspect exact 
 - **What the extension did**: Stopped immediately and kept the unconfirmed email in **Email List**.
 - **How to resolve**: Open the **Logs** tab to review the captured **UI Error** and **Network Error**, resolve the account/input issue if needed, and click **⏯ Resume**.
 
-## Invalid `PayPal Creds (Optional)` Format (`UK` / `USA`)
-- **What happened**: You selected **United Kingdom (UK)** or **USA** and entered a non-empty value in **PayPal Creds (Optional)** that does not match `email:password` or `email:password:2FA_TOTP`.
+## Invalid `PayPal Creds (Optional)` Format (`UK` / `USA` / `NZ` / `CA`)
+- **What happened**: You selected **United Kingdom (UK)**, **USA**, **New Zealand (NZ)**, or **Canada (CA)** and entered a non-empty value in **PayPal Creds (Optional)** that does not match `email:password` or `email:password:2FA_TOTP`.
 - **What the extension did**: Blocked starting before toggling **RUNNING** and did not store the invalid string.
 - **How to resolve**: Click **Clear** in **Settings** -> **Session & Developer Recovery** to purge stored credentials (using passive capture, Chrome Autofill, or manual re-login auto-resume instead), or enter `email:password` (or `email:password:2FA_TOTP` with a valid Base32 secret). Active session credentials live in volatile RAM (`chrome.storage.session`), with optional **Save Login (AES Local)** 256-bit WebCrypto AES-GCM persistence across restarts.
 
@@ -67,7 +67,7 @@ Use the **Logs** tab (**Dashboard | Stats | Logs | Settings**) to inspect exact 
 - **How to resolve**: Keep **Auto-Login (UK / USA)** enabled or let the built-in cooldown finish (or wait `2–3` minutes before clicking **⏯ Resume** if retries stopped), and consider setting **Delay (s)** to `15`–`25` seconds for larger batches.
 
 ## Session Auto-Recovery Pauses or Stops (`App 2FA`, `CAPTCHA`, `One Touch`, or Rejected Creds)
-- **What happened**: During **UK** or **USA** recovery, PayPal requested **Open the PayPal app** push approval, an OTP code without a TOTP secret configured, a CAPTCHA/security challenge, rejected stored login credentials, or hit the `2`-attempt credential retry limit.
+- **What happened**: During **UK**, **USA**, **New Zealand (NZ)**, or **Canada (CA)** recovery, PayPal requested **Open the PayPal app** push approval, an OTP code without a TOTP secret configured, a CAPTCHA/security challenge, rejected stored login credentials, or hit the `2`-attempt credential retry limit.
 - **How the extension behaves**:
   - **App Approval / Missing-TOTP 2FA / CAPTCHA (`awaiting_manual_signin`)**: **p2 send** pauses safely without erasing your queue (`jobAutoResume` remains armed up to your configured **Manual Recovery Timeout**, default `15` minutes / configurable `5–30` minutes in **Settings**). As soon as you complete sign-in manually and PayPal loads `/mep/dashboard`, **p2 send** automatically navigates back to `/businessmanage/users/` and resumes your queue (or you can click **⏯ Resume** anytime).
   - **Rejected Password / Invalid Base32 Secret (`fatal`)**: Disarms Auto-Login cleanly with your remaining **Email List** intact; update or click **Clear** on **PayPal Creds (Optional)**, sign in manually, and click **⏯ Resume**.
@@ -77,7 +77,7 @@ Use the **Logs** tab (**Dashboard | Stats | Logs | Settings**) to inspect exact 
 - **What the extension did**:
   1. Kept your queue protected under **Active-Run Lease** (**Keep-Alive** shows `Paused • Run Guard` so `1.5m` idle Keep-Alive refreshes never overwrite your run).
   2. Automatically waited for **Manage Users** + **Add User** readiness and resumed up to **`2` consecutive unexpected reloads** in the current Chrome session (`🔄 Detected unexpected PayPal page reload while running (1/2)...`).
-  3. If more than `2` consecutive unexpected reloads happened while **Auto-Login (UK / USA)** was enabled (within attempt limits), handed off to PayPal session recovery; otherwise stopped cleanly (`Stopped after 2 unexpected PayPal reloads`), preserved your remaining **Email List**, and reset the badge honestly to **IDLE MODE**. (Restarting Chrome clears the temporary active-run session so abandoned queues never auto-start on boot.)
+  3. If more than `2` consecutive unexpected reloads happened while **Auto-Login (`UK / USA / NZ / CA`)** was enabled (within attempt limits), handed off to PayPal session recovery preserving your exact active country (`newzealand`/`canada`/`usa`/`uk`); otherwise stopped cleanly (`Stopped after 2 unexpected PayPal reloads`), preserved your remaining **Email List**, and reset the badge honestly to **IDLE MODE**. (Restarting Chrome clears the temporary active-run session so abandoned queues never auto-start on boot.)
 - **How to resolve**: Let the automatic rescue (`1/2`, `2/2`) finish without clicking **■ Stop**, or click **⏯ Resume** if **p2 send** stopped at the `2`-reload safety limit.
 
 ## License Activation or Clipboard Paste Issues
