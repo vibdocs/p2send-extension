@@ -7,14 +7,14 @@ draft: false
 
 # Troubleshooting
 
-Use the **Logs** tab (**Dashboard | Stats | Logs**) to inspect exact **UI Error** and **Network Error** details for any failed or skipped invitation, or click **Copy All Logs** to share diagnostics with support.
+Use the **Logs** tab (**Dashboard | Stats | Logs | Settings**) to inspect exact **UI Error** and **Network Error** details for any failed or skipped invitation, or click **Copy All Logs** to share diagnostics with support.
 
 ---
 
 ## Automation Stops with `Country mismatch`
 - **What happened**: PayPal's **Add a user** modal shows one country (for example `Australia`), while **Account** in the Side Panel is set to a different country (for example `Philippines`).
 - **What the extension did**: Stopped immediately before filling wrong-country address/state data or entering the wrong permission wizard.
-- **How to resolve**: Switch **Account** (and optionally **User ID Prefix**, **Delay (s)**, **Refresh**, or **Email List**) in the Side Panel to match PayPal's country, then click **⏯ Resume**. Your updated settings are applied directly and your existing **Sent** counter stays preserved.
+- **How to resolve**: Switch **Account** (or update **User ID Prefix**, **Delay (s)**, or **Refresh** inside the **Settings** tab) in the Side Panel to match PayPal's country, edit **Email List** if needed, then click **⏯ Resume**. Your updated settings are applied directly and your existing **Sent** counter stays preserved.
 
 ## Starting or Resuming Outside Manage Users (`Open PayPal Manage Users page first.` / Auto-Navigation)
 - **Normal behavior**: When you click **▶ Start** or **⏯ Resume** from another PayPal page (such as `/mep/dashboard` or `/activities`) or any unrelated browser tab, **p2 send** saves your batch settings, navigates that active tab automatically to `https://www.paypal.com/businessmanage/users/`, and starts sending automatically as soon as Manage Users finishes loading.
@@ -37,7 +37,7 @@ Use the **Logs** tab (**Dashboard | Stats | Logs**) to inspect exact **UI Error*
 ## Invalid `PayPal Creds (Optional)` Format (`UK` / `USA`)
 - **What happened**: You selected **United Kingdom (UK)** or **USA** and entered a non-empty value in **PayPal Creds (Optional)** that does not match `email:password` or `email:password:2FA_TOTP`.
 - **What the extension did**: Blocked starting before toggling **RUNNING** and did not store the invalid string.
-- **How to resolve**: Click **Clear** to purge stored credentials (using passive capture, Chrome Autofill, or manual re-login auto-resume instead), or enter `email:password` (or `email:password:2FA_TOTP` with a valid Base32 secret). Active session credentials live in volatile RAM (`chrome.storage.session`), with optional **Save Login (AES Local)** 256-bit WebCrypto AES-GCM persistence across restarts.
+- **How to resolve**: Click **Clear** in **Settings** -> **Session & Developer Recovery** to purge stored credentials (using passive capture, Chrome Autofill, or manual re-login auto-resume instead), or enter `email:password` (or `email:password:2FA_TOTP` with a valid Base32 secret). Active session credentials live in volatile RAM (`chrome.storage.session`), with optional **Save Login (AES Local)** 256-bit WebCrypto AES-GCM persistence across restarts.
 
 ## UK Automation Stops (`Flow mismatch`, `protocol checkbox remained unchecked`, or `UK PayPal alert`)
 - **What happened**: While running **United Kingdom (UK)**, PayPal opened a different country form instead of the UK Developer radio, rejected protocol checkbox verification, or displayed a PayPal alert.
@@ -46,18 +46,18 @@ Use the **Logs** tab (**Dashboard | Stats | Logs**) to inspect exact **UI Error*
 ## `UK` or `USA` Developer Invite Shows `Duplicate Email`
 - **What happened**: PayPal returned **`Duplicate Email`** inside **Invite your developer** (usually because that address is already pending or active on the account).
 - **What the extension did**:
-  1. If **Gmail Dot Retry** is checked and the email is `@gmail.com` or `@googlemail.com`, tried up to **`3`** dot-inserted variants inside the open modal (leaving non-Gmail domains untouched).
+  1. If **Gmail Dot Retry** is checked and the email is `@gmail.com` or `@googlemail.com`, tried up to your configured **Gmail Dot Retries** limit (default **`3`**, `0–5` in **Settings**) inside the open modal (leaving non-Gmail domains untouched).
   2. If a dot variant succeeded, removed the original entry from **Email List** and incremented **Sent**.
-  3. If the email is non-Gmail, **Gmail Dot Retry** is unchecked, or all `3` variants returned `Duplicate Email`, dismissed the modal without reloading, incremented **Failed** (`Skipped`), logged the exact reason in **Logs**, and moved to the next email (stopping safely after `3` consecutive skips).
+  3. If the email is non-Gmail, **Gmail Dot Retry** is unchecked (`0` retries), or all variants returned `Duplicate Email`, dismissed the modal without reloading, incremented **Failed** (`Skipped`), logged the exact reason in **Logs**, and moved to the next email (stopping safely after **Circuit Breaker Skips**, default `3`, `1–10` in **Settings**).
 - **How to resolve**: Verify whether skipped non-Gmail addresses are already listed under PayPal Users, or uncheck **Gmail Dot Retry** if you do not want Gmail dot variants attempted.
 
 ## `UK` or `USA` Developer Invite Hangs in Processing (`>15s` / `>20s`)
-- **What happened**: PayPal kept **Invite** spinning for over `15s` or failed to confirm within `20s` while your session remained logged in (common after sending `10–15` rapid invites).
+- **What happened**: PayPal kept **Invite** spinning past your configured **Stuck Spinner Wait** (`15s` default, configurable `10–30s` in **Settings**) or failed to confirm within the derived outcome timeout (`>= Spinner + 5s`, default `20s`) while your session remained logged in (common after sending `10–15` rapid invites).
 - **What the extension did**:
   1. Logged UI + Network diagnostics in **Logs** and performed **`1` clean browser tab reload** while **keeping the current email in your queue** (`0` skips burned).
-  2. If throttling persisted after that reload while **Auto-Login (UK / USA)** was enabled (`<= 3` cycles per batch, `45s` loop guard), preserved your entire remaining **Email List**, navigated `https://www.paypal.com/signout` -> `https://www.paypal.com/signin`, and re-authenticated / resumed cleanly.
-  3. Only if **Auto-Login (UK / USA)** was disabled or the `3`-cycle throttle budget was exhausted did it skip the hung item cleanly (`Failed` / `Skipped` counter, dismissing the dialog without reload loops) and enforce the `3`-consecutive-skip safety circuit breaker.
-- **How to resolve**: Enable **Auto-Login (UK / USA)** (or increase **Delay (s)** to `12`–`20`s for large batches) so PayPal's burst throttle triggers an automatic session reset instead of skipping emails; check **Logs** for API/network errors and click **⏯ Resume** if stopped.
+  2. If throttling persisted after that reload while **Auto-Login (UK / USA)** was enabled (within **Throttle Re-Logins**, default `3`, `0–5` in **Settings**, with a `45s` loop guard), preserved your entire remaining **Email List**, navigated `https://www.paypal.com/signout` -> `https://www.paypal.com/signin`, and re-authenticated / resumed cleanly.
+  3. Only if **Auto-Login (UK / USA)** was disabled or the configured throttle relogin budget was exhausted did it skip the hung item cleanly (`Failed` / `Skipped` counter, dismissing the dialog without reload loops) and enforce the **Circuit Breaker Skips** safety stop (default `3`, `1–10`).
+- **How to resolve**: Enable **Auto-Login (UK / USA)** in **Settings** (or increase **Delay (s)** to `12`–`20`s or adjust **Stuck Spinner Wait** / **Throttle Re-Logins** in **Settings**) so PayPal's burst throttle triggers an automatic session reset instead of skipping emails; check **Logs** for API/network errors and click **⏯ Resume** if stopped.
 
 ## `UK` or `USA` Developer Invite Shows `We’re unable to process this request. Please try again later.` (`HTTP 429`)
 - **What happened**: PayPal's Developer invite endpoint (`POST /businessmanage/users/api/v1/developer`) or Manage Users page hit a rate limit after sending multiple invites in a short window — either inside the invite modal or as a full-page Manage Users error banner where the **Add User** button is hidden.
@@ -69,7 +69,7 @@ Use the **Logs** tab (**Dashboard | Stats | Logs**) to inspect exact **UI Error*
 ## Session Auto-Recovery Pauses or Stops (`App 2FA`, `CAPTCHA`, `One Touch`, or Rejected Creds)
 - **What happened**: During **UK** or **USA** recovery, PayPal requested **Open the PayPal app** push approval, an OTP code without a TOTP secret configured, a CAPTCHA/security challenge, rejected stored login credentials, or hit the `2`-attempt credential retry limit.
 - **How the extension behaves**:
-  - **App Approval / Missing-TOTP 2FA / CAPTCHA (`awaiting_manual_signin`)**: **p2 send** pauses safely without erasing your queue (`jobAutoResume` remains armed up to `15` minutes in-page; background `tabs.onUpdated` checks up to `5` minutes). As soon as you complete sign-in manually and PayPal loads `/mep/dashboard`, **p2 send** automatically navigates back to `/businessmanage/users/` and resumes your queue (or you can click **⏯ Resume** anytime).
+  - **App Approval / Missing-TOTP 2FA / CAPTCHA (`awaiting_manual_signin`)**: **p2 send** pauses safely without erasing your queue (`jobAutoResume` remains armed up to your configured **Manual Recovery Timeout**, default `15` minutes / configurable `5–30` minutes in **Settings**). As soon as you complete sign-in manually and PayPal loads `/mep/dashboard`, **p2 send** automatically navigates back to `/businessmanage/users/` and resumes your queue (or you can click **⏯ Resume** anytime).
   - **Rejected Password / Invalid Base32 Secret (`fatal`)**: Disarms Auto-Login cleanly with your remaining **Email List** intact; update or click **Clear** on **PayPal Creds (Optional)**, sign in manually, and click **⏯ Resume**.
 
 ## Unexpected PayPal Page Reload Mid-Batch (`UnexpectedReloadRescue` / `Paused • Run Guard`)

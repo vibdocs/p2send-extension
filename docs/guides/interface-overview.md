@@ -1,6 +1,6 @@
 ---
 title: Interface Overview
-description: Complete layout map of the p2 send Side Panel, License Gate, Dashboard, Stats, and Logs tabs, and status badges.
+description: Complete layout map of the p2 send Side Panel, License Gate, Dashboard, Stats, Logs, and Settings tabs, and status badges.
 order: 1
 draft: false
 ---
@@ -14,29 +14,25 @@ draft: false
 ## Screen Hierarchy
 
 ```text
-p2 send v3.0.5 Topbar (Logo + Title + Version)
+p2 send v3.0.6 Topbar (Logo + Title + Version)
  ├── License Gate (shown when LOCKED)
  │    ├── License Key input + Paste button
  │    ├── Status message + Activate License button
  │    └── Support Contact Card (WhatsApp, Telegram, Website, Copyright)
  │
  └── Main Workspace (shown when VERIFIED)
-      ├── Navigation Tabs: [ Dashboard ]  [ Stats ]  [ Logs (error badge) ]
+      ├── Navigation Tabs: [ Dashboard ]  [ Stats ]  [ Logs (error badge) ]  [ Settings ]
       │
-      ├── Dashboard Tab
+      ├── Dashboard Tab (Clean Execution View)
       │    ├── Status Strip: [VERIFIED] [IDLE MODE / RUNNING] | [Verify] [Logout]
       │    ├── Account selector (Mexico, Philippines, Australia, USA, United Kingdom (UK))
-      │    ├── User ID Prefix (used on MX / PH / AU)
-      │    ├── Contextual Panels:
-      │    │    ├── UK / USA Recovery Panel (visible when Account = USA or UK; Auto-Login, Save Login AES Local, PayPal Creds + Clear)
-      │    │    └── Gmail Dot Retry Toggle (visible only when Account = USA or UK)
       │    ├── Email List textarea + inline progress summary
-      │    ├── Delay (s) & Refresh inputs
+      │    ├── Active Settings Summary chip row (Prefix/Account config, Delay, Refresh, Keep-Alive + [⚙ Settings] shortcut)
       │    ├── Open Users Page button
       │    ├── Action Buttons: [ ▶ Start ]  [ ⏯ Resume ]  [ ■ Stop ]
       │    ├── LIVE STATUS Cards: [ Total ] [ Sent ] [ Failed ] [ Remaining ] + Progress Bar
       │    ├── Live Status Box (current step / error text)
-      │    └── Keep-Alive (1.5m) toggle + last ping note
+      │    └── Compact Keep-Alive Status Note (click ⚙ Settings to toggle or adjust)
       │
       ├── Stats Tab
       │    ├── Toolbar: Overall Statistics title + [Reset Stats] button
@@ -45,10 +41,18 @@ p2 send v3.0.5 Topbar (Logo + Title + Version)
       │    ├── By Account breakdown (UK, USA, MX, PH, AU)
       │    └── Recent Sessions history list (up to 30 batches across completed/stopped/running runs)
       │
-      └── Logs Tab
-           ├── Toolbar: Filter dropdown (All / Errors & Skips / Success Only) + [Copy All Logs] [Clear Logs]
-           ├── Summary counter ("X shown / Y saved") + copy feedback
-           └── Scrollable Log Entries (timestamp, level, mode, email, step, UI Error, Network Error)
+      ├── Logs Tab
+      │    ├── Toolbar: Filter dropdown (All / Errors & Skips / Success Only) + [Copy All Logs] [Clear Logs]
+      │    ├── Summary counter ("X shown / Y saved") + copy feedback
+      │    └── Scrollable Log Entries (timestamp, level, mode, email, step, UI Error, Network Error)
+      │
+      └── Settings Tab (Persistent Preferences & Safety Caps)
+           ├── Batch & Timing: User ID Prefix, Delay (s), Refresh, Keep-Alive (1.5m)
+           ├── Session & Developer Recovery (auto-collapses on MX / PH / AU; shown on USA & UK): Auto-Login (UK / USA), Save Login (AES Local), PayPal Creds (Optional) + [Clear], Gmail Dot Retry
+           ├── Safety & Retry Limits (6 bounded inputs with compact inline range tags): Max Skips (1-10), Dot Retries (0-5), Relogin Cap (0-5), 429 Retries (1-4), Spinner Wait (10-30s), Manual Login (5-30m)
+           ├── Network & Proxy (bottom card): Use Proxy, WebRTC Leak Guard, Rotation Mode, Traffic Scope, Proxy List (AES encrypted), [Test IP] [Next IP] [Clear], Status line
+           └── [Save Settings] primary save button + [Reset to Safe Defaults] button + inline status feedback (unsaved/saved/error cues; pending edits also auto-save cleanly when switching tabs)
+      Footer (Dashboard, Stats, Logs, Settings): Copyright © 2026 Vib Tools · vib.tools
 ```
 
 ---

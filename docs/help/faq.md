@@ -27,3 +27,6 @@ By default, **PayPal Creds (Optional)** live in volatile browser RAM (`chrome.st
 
 ### Does **p2 send** work if Chrome is minimized or PayPal logs out?
 Automation runs inside the active PayPal tab. If PayPal logs out on `MX`/`PH`/`AU`, **p2 send** stops safely and preserves your queue for **⏯ Resume**. On **`UK` and `USA`** with **Auto-Login (UK / USA)** enabled, it can recover automatically or pause cleanly (`awaiting_manual_signin`) if App 2FA or a CAPTCHA appears and auto-resume once you reach your dashboard / Manage Users.
+
+### Can I use HTTP, HTTPS, or SOCKS5 proxies with **p2 send**?
+Yes. Inside **Settings -> Network & Proxy**, you can paste one or multiple proxies (`ip:port`, `http://user:pass@ip:port`, `https://user:pass@ip:port`, `ip:port:user:pass`, and IP-whitelisted `socks5://ip:port` / `socks4://ip:port`) encrypted locally with WebCrypto **AES-GCM**, choose **Sticky**, **Switch on Relogin**, or **Switch on Refresh**, and test your exit IP via **Test IP**. Note that desktop Chromium refuses username/password SOCKS5 authentication (`ERR_SOCKS_CONNECTION_FAILED`), so authenticated proxies must use HTTP/HTTPS (or IP-whitelisted SOCKS5). Localhost (`127.0.0.1` CDP) and LicenX (`ivib.cc`) always bypass `DIRECT` safely.

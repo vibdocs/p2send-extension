@@ -7,18 +7,18 @@ draft: false
 
 # Installation
 
-**Overview:** Install **p2 send** (`v3.0.5`) in **Google Chrome** either using the **one-command Windows CLI installer** (recommended — auto-installs Google Chrome if missing, sets up an isolated Chrome profile, and launches an Always-Live Rust CDP helper from Cloudflare R2) or manually as an unpacked extension folder.
+**Overview:** Install **p2 send** (`v3.0.6`) in **Google Chrome** either using the **one-command Windows CLI installer** (recommended — auto-installs Google Chrome if missing, sets up an isolated Chrome profile, and launches an Always-Live Rust CDP helper from Cloudflare R2) or manually as an unpacked extension folder.
 
 **Requirements:**
 - Desktop **Google Chrome** (auto-installed silently from official `dl.google.com` if missing on Windows via Option 1, or pre-installed for Option 2).
 - For **Option 1 (Windows CLI)**: **Windows 10 / Windows 11 (64-bit)**, **PowerShell 5.1+**, and internet access to `https://get.vib.tools` and `https://dl.vib.tools`.
-- For **Option 2 (Manual Unpacked)**: An extracted `p2 send` extension folder (`Extension/` or extracted `p2-send-v3.0.5-chrome.zip`) containing `manifest.json`.
+- For **Option 2 (Manual Unpacked)**: An extracted `p2 send` extension folder (`Extension/` or extracted `p2-send-v3.0.6-chrome.zip`) containing `manifest.json`.
 
 ---
 
 ## Option 1: One-Command Windows CLI Installer (Recommended)
 
-Installs `p2 send` cleanly into `%LOCALAPPDATA%\VibTools\p2-send` using SHA-256 verified release artifacts (`p2-send-v3.0.5-chrome.zip` and `launcher.exe`) without modifying your personal Chrome profile, creates a **p2 send** Desktop shortcut with the extension icon, and opens Google Chrome with anti-throttling flags, extension preloading (`Extensions.loadUnpacked`), and an automatic zero-console Always-Live background helper (`launcher.exe --daemon`) that keeps automation active even when Chrome is minimized and exits cleanly when Chrome closes.
+Installs `p2 send` cleanly into `%LOCALAPPDATA%\VibTools\p2-send` using SHA-256 verified release artifacts (`p2-send-v3.0.6-chrome.zip` and `launcher.exe`) without modifying your personal Chrome profile, creates a **p2 send** Desktop shortcut with the extension icon, and opens Google Chrome with anti-throttling flags, extension preloading (`Extensions.loadUnpacked`), and an automatic zero-console Always-Live background helper (`launcher.exe --daemon`) that keeps automation active even when Chrome is minimized and exits cleanly when Chrome closes.
 
 1. Open **Windows PowerShell**.
 2. Run the one-line installer command:
@@ -33,13 +33,13 @@ Installs `p2 send` cleanly into `%LOCALAPPDATA%\VibTools\p2-send` using SHA-256 
 
 ### Optional CLI Script Parameters
 If you save or run `installer.ps1` directly from PowerShell, the installer also accepts:
-- `-Version 3.0.5` — Pin a specific trusted version (`3.0.1`, `3.0.2`, `3.0.3`, `3.0.4`, or `3.0.5`).
+- `-Version 3.0.6` — Pin a specific trusted version (`3.0.1`, `3.0.2`, `3.0.3`, `3.0.4`, `3.0.5`, or `3.0.6`).
 - `-InstallRoot <path>` — Override the `%LOCALAPPDATA%\VibTools\p2-send` install folder.
 - `-NoLaunch` — Skip launching Chrome immediately after installation.
 - `-NoShortcut` — Skip creating the Desktop shortcut (`p2 send.lnk`).
 - **Developers (Local Repository Build)**:
   ```powershell
-  powershell -ExecutionPolicy Bypass -File .\installer\install.ps1 -LocalReleaseDir .\release\v3.0.5 -LauncherLocalPath .\launcher\target\release\launcher.exe
+  powershell -ExecutionPolicy Bypass -File .\installer\install.ps1 -LocalReleaseDir .\release\v3.0.6 -LauncherLocalPath .\launcher\target\release\launcher.exe
   ```
 
 ---
@@ -48,7 +48,7 @@ If you save or run `installer.ps1` directly from PowerShell, the installer also 
 
 Use this option on **macOS**, **Linux**, or if you prefer loading `p2 send` manually inside your regular Chrome profile:
 
-1. If you downloaded `p2-send-v3.0.5-chrome.zip`, extract it into a permanent folder containing `manifest.json`.
+1. If you downloaded `p2-send-v3.0.6-chrome.zip`, extract it into a permanent folder containing `manifest.json`.
 2. Open Google Chrome and go to `chrome://extensions/`.
 3. Turn on **Developer mode** using the toggle in the top-right corner of the Extensions page.
 4. Click **Load unpacked** in the top-left toolbar.
@@ -60,7 +60,7 @@ Use this option on **macOS**, **Linux**, or if you prefer loading `p2 send` manu
 ---
 
 ## Expected Result
-- **p2 send** opens in Google Chrome as version `3.0.5` with no manifest errors.
+- **p2 send** opens in Google Chrome as version `3.0.6` with no manifest errors.
 - Clicking the **p2 send** toolbar icon opens the **p2 send** Side Panel on the side of your browser window.
 
 ## Next Step

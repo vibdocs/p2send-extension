@@ -9,7 +9,7 @@ draft: false
 
 **Overview:** The **Logs** tab records a persistent history of invitations, skips, stops, PayPal UI alerts, and background PayPal network errors so you can diagnose failures even after a batch finishes or the Side Panel is closed and reopened.
 
-**Location:** Click **Logs** in the top navigation bar of the Side Panel (`Dashboard | Stats | Logs`).
+**Location:** Click **Logs** in the top navigation bar of the Side Panel (`Dashboard | Stats | Logs | Settings`).
 
 ---
 

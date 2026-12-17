@@ -7,7 +7,7 @@ draft: false
 
 # Side Panel Guide (`sidepanel.html`)
 
-**Overview:** The Chrome Side Panel is the primary workspace for configuring, running, and monitoring **p2 send (`v3.0.5`)**.
+**Overview:** The Chrome Side Panel is the primary workspace for configuring, running, and monitoring **p2 send (`v3.0.6`)**.
 
 **Location:** Click the **p2 send** icon in the Chrome toolbar to open the Side Panel beside your browser tab.
 
@@ -15,7 +15,7 @@ draft: false
 
 ## 1. Topbar & License Strip
 
-- **Topbar**: Displays the extension icon, **p2 send**, and version **`v3.0.5`**.
+- **Topbar**: Displays the extension icon, **p2 send**, and version **`v3.0.6`**.
 - **License Gate (when locked)**: Enter your LicenX key or click **Paste**, then click **Activate License**. See [License Activation](../getting-started/activation.md).
 - **Status Strip (when verified)**:
   - **VERIFIED** badge + **IDLE MODE** / **RUNNING** badge.
@@ -24,27 +24,31 @@ draft: false
 
 ---
 
-## 2. Workspace Navigation (`Dashboard | Stats | Logs`)
+## 2. Workspace Navigation (`Dashboard | Stats | Logs | Settings`)
 
-- **Dashboard**: Shows all automation controls, **LIVE STATUS** cards, and **Keep-Alive (1.5m)**.
+- **Dashboard**: Clean batch execution deck (**Account**, **Email List**, live **Active Settings Summary** readout with a one-click **Settings** shortcut, **Open Users Page**, **Start / Resume / Stop**, **LIVE STATUS** cards, and compact **Keep-Alive** status note).
 - **Stats**: Shows permanent lifetime statistics (**Attempted**, **Sent**, **Failed**, **Rate %**), current active batch status, per-account totals (`UK`, `USA`, `MX`, `PH`, `AU`), and up to `30` recent batch run sessions that remain saved even after completed emails leave **Email List** or a batch finishes (until **Reset Stats** is clicked).
 - **Logs**: Shows saved execution history, UI alerts, and PayPal network errors, with a red counter pill showing total `error` + `warn` entries. See [Logs & Root Diagnostics](logs-and-diagnostics.md).
+- **Settings**: Holds persistent configuration across browser restarts, paused queues, and completed batches (`User ID Prefix`, `Delay (s)`, `Refresh`, `Keep-Alive (1.5m)`, contextual `USA`/`UK` Recovery & `Gmail Dot Retry` controls, `6` bounded **Safety & Retry Limits**, explicit **Save Settings**, and **Reset to Safe Defaults**). See [Extension Settings Reference](../settings/extension-settings.md).
 
 ---
 
-## 3. Control Deck Fields
+## 3. Dashboard & Settings Fields
 
-| Control | Purpose | Availability |
+| Control | Purpose | Availability / Location |
 | :--- | :--- | :--- |
-| **Account** | Selects PayPal country workflow: `Mexico`, `Philippines`, `Australia`, `USA`, or `United Kingdom (UK)` | Always visible |
-| **User ID Prefix** | Optional alphanumeric prefix (`<prefix>####`) for generated User IDs; non-alphanumeric characters are stripped automatically. Leave blank for a random 9-character ID | Used by `MX`, `PH`, `AU`; bypassed on `USA` and `UK` |
-| **Auto-Login (UK / USA)** | Enables automatic session recovery on logout/timeout (`UK` & `USA`) | Visible when **Account** = `USA` or `United Kingdom (UK)` |
-| **Save Login (AES Local)** | Encrypts saved PayPal credentials locally using WebCrypto `AES-GCM` so they hydrate automatically across browser restarts (unchecking purges local vault immediately while keeping active RAM) | Visible when **Account** = `USA` or `United Kingdom (UK)` |
-| **PayPal Creds (Optional)** | Optional `email:password` or `email:password:2FA` stored in browser RAM (`chrome.storage.session`) plus optional AES-GCM encrypted local vault, with **Clear** button erasing both | Visible when **Account** = `USA` or `United Kingdom (UK)` |
-| **Gmail Dot Retry** | Retries up to `3` dot-inserted `@gmail.com` / `@googlemail.com` variants when PayPal reports `Duplicate Email` | Visible when **Account** = `USA` or `United Kingdom (UK)` |
-| **Email List** | One email per line. Invalid lines and duplicate lines are automatically filtered before Start/Resume | Always visible |
-| **Delay (s)** | Seconds to wait after each user (`0`–`120`, default `3`). On `UK` & `USA`, PayPal's `"Done"` confirmation modal stays visible during this wait | Always visible |
-| **Refresh** | Reloads the PayPal page automatically after every *N* users (`0`–`500`, default `10`; `0` disables auto-refresh) | Always visible |
+| **Account** | Selects PayPal country workflow: `Mexico`, `Philippines`, `Australia`, `USA`, or `United Kingdom (UK)` | **Dashboard** tab (always visible) |
+| **Email List** | One email per line. Invalid lines and duplicate lines are automatically filtered before Start/Resume | **Dashboard** tab (always visible) |
+| **Active Settings Summary** | Displays active Prefix, **Delay (s)**, **Refresh**, and **Keep-Alive (1.5m)** state with a **⚙ Settings** button jumping straight to **Settings** | **Dashboard** tab (always visible) |
+| **User ID Prefix** | Optional alphanumeric prefix (`<prefix>####`, max `24` chars) for generated User IDs; non-alphanumeric characters are stripped automatically. Leave blank for a random 9-character ID | **Settings** tab (used by `MX`, `PH`, `AU`; bypassed on `USA` and `UK`) |
+| **Auto-Login (UK / USA)** | Enables automatic session recovery on logout/timeout (`UK` & `USA`) | **Settings** tab (visible when **Account** = `USA` or `UK`) |
+| **Save Login (AES Local)** | Encrypts saved PayPal credentials locally using WebCrypto `AES-GCM` so they hydrate automatically across browser restarts (unchecking purges local vault immediately while keeping active RAM) | **Settings** tab (visible when **Account** = `USA` or `UK`) |
+| **PayPal Creds (Optional)** | Optional `email:password` or `email:password:2FA` stored in browser RAM (`chrome.storage.session`) plus optional AES-GCM encrypted local vault, with **Clear** button erasing both | **Settings** tab (visible when **Account** = `USA` or `UK`) |
+| **Gmail Dot Retry** | Retries dot-inserted `@gmail.com` / `@googlemail.com` variants when PayPal reports `Duplicate Email` (count configured in **Gmail Dot Retries**, default `3`) | **Settings** tab (visible when **Account** = `USA` or `UK`) |
+| **Delay (s)** | Seconds to wait after each user (`0`–`120`, default `3`). Configured in **Settings** and displayed in Dashboard's **Active Settings Summary**; on `UK` & `USA`, PayPal's `"Done"` confirmation modal stays visible during this wait | **Settings** tab (saved permanently) |
+| **Refresh** | Reloads the PayPal page automatically after every *N* users (`0`–`500`, default `10`; `0` disables auto-refresh) | **Settings** tab (saved permanently) |
+| **Safety & Retry Limits** | Six bounded controls in **Settings** (`Circuit Breaker Skips`, `Gmail Dot Retries`, `Throttle Re-Logins`, `429 Cooldown Retries`, `Stuck Spinner Wait`, `Manual Recovery Timeout`) plus **Save Settings** & **Reset to Safe Defaults** | **Settings** tab (saved permanently) |
+| **Network & Proxy** | Optional **Use Proxy**, **WebRTC Leak Guard**, **Rotation Mode** (`Sticky` / `Switch on Relogin` / `Switch on Refresh`), **Traffic Scope** (`PayPal Only` / `All Web`), single/multi-line `AES-GCM` encrypted **Proxy List**, and **[Test IP]** / **[Next IP]** / **[Clear]** controls | **Settings** tab (bottom card, saved cleanly) |
 
 ---
 
@@ -63,4 +67,4 @@ draft: false
 
 - **LIVE STATUS**: Displays live **Total**, **Sent**, **Failed**, and **Remaining** cards, overall completion `%`, and a split green/red progress bar. When a batch finishes, the final summary stays visible until you edit **Email List** or start a new run.
 - **Status Box**: Shows the current live step, validation message, or error summary.
-- **Keep-Alive (1.5m)**: Checked by default. Every `1.5` minutes when automation is idle, refreshes an open PayPal tab if no modal is open, you are not on a login page, and no input field is focused.
+- **Keep-Alive (1.5m)**: Checked by default (toggleable inside the **Settings** tab and status shown on **Dashboard**). Every `1.5` minutes when automation is idle, refreshes an open PayPal tab if no modal is open, you are not on a login page, and no input field is focused.

@@ -1,8 +1,19 @@
 # Release Changelog
 
+## v3.0.6 (2026-12-17)
+
+**Latest stable Chrome release (`v3.0.6` — Isolated IP / Proxy Engine, Persistent `Settings` Tab, `Save Settings`, UI Polish & 2-Step Split-Login Fix)**
+
+- **Added:** **Isolated-Profile IP / Proxy Engine & `AES-256-GCM` Proxy Vault (`M38`)** — Opt-in `Use Proxy` toggle inside the bottom **Network & Proxy** card supports single or multi-line HTTP/HTTPS & SOCKS lists (guarding Chrome's `SOCKS5` user:pass restriction and PAC injection), stores proxy credentials exclusively in an extension-only AES-256-GCM vault inaccessible to content scripts, enforces fail-closed PAC (`127.0.0.1`/localhost/`ivib.cc`/`vib.tools` `DIRECT`), handles HTTP `407` proxy authentication with a `>2`-retry loop breaker and `3m` cooldown failover, enables WebRTC `disable_non_proxied_udp` protection, exposes **`Test IP` / `Next IP` / `Clear`** (`RUNNING`-locked) + **Reset** (`Use Proxy = OFF` preserving saved proxies), and supports **`Sticky`**, **`Rotate on Throttle Relogin`**, and **`Rotate on Auto-Refresh`** rotation without touching `content.js`.
+- **Added:** **Compact `Settings` Page (`#settingsTab`) & Bounded Safety Limits (`M35`)** — Expanded navigation to **`Dashboard | Stats | Logs | Settings`** with live `#activeSettingsSummary` on **Dashboard**, persistent cross-session `userSettings`, and 6 bounded **Safety & Retry Limits** (`Max Consecutive Skips`, `Gmail Dot Retries`, `Max Throttle Relogins`, `429 Cooldown Retries`, `Stuck Spinner Wait`, `Manual Login Window`).
+- **Added & Polished:** **Explicit `Save Settings`, Zero-Reset Persistence & Branded Footer (`M37`)** — Added semantic `<form id="settingsForm">` + primary **Save Settings** (`#saveSettingsBtn`), FIFO `settingsWriteQueue` + dirty-edit / tab-leave auto-flush guards preventing paused queues or storage events from resetting edits, eliminated bottom viewport voids, and added a consistent `Copyright © 2026 Vib Tools · vib.tools` footer.
+- **Fixed:** **2-Step PayPal Split-Login `#btnNext` / `#btnLogin` Recovery (`M36`)** — Replaced premature `isRunning`-aborted waits during `/signin` auto-recovery with `{ requireRunning: false }`, settled prefilled `#email` inputs, enforced single-click visible/enabled `#btnNext` & `#btnLogin` submission with max-1 safe retry before manual 2FA pause, and extended network diagnostics capture to `25s`.
+
+[Download v3.0.6 ZIP](https://dl.vib.tools/extension/p2-send/v3.0.6/p2-send-v3.0.6-chrome.zip) · **SHA256:** `dfaf147542633d3a7f5a62dd0306bce9207ea363c2814608a9ff78659ad4932e`
+
 ## v3.0.5 (2026-12-16)
 
-**Latest stable Chrome release & Always-Live Windows CDP Launcher (`v3.0.5`)**
+**Deprecated — superseded by `v3.0.6` isolated-profile IP / Proxy engine, Persistent `Settings` tab, `Save Settings`, footer polish, and 2-step split-login recovery updates**
 
 - **Added:** **Always-Live Background Engine (`launcher.exe --daemon`)** — `#![windows_subsystem = "windows"]` eliminates console flash on Desktop shortcut clicks; Chromium anti-throttling/occlusion flags (`--disable-background-timer-throttling`, `--disable-backgrounding-occluded-windows`, `--disable-renderer-backgrounding`, `--disable-features=CalculateNativeWinOcclusion,IntensiveWakeUpThrottling`) keep timers unthrottled while Chrome is minimized or occluded (`maxGapMs=112ms` vs `1000ms–60000ms` throttling); Win32 `SetThreadExecutionState` prevents host OS sleep during active runs, Named Mutex enforces a single profile daemon with non-destructive active-session shortcut clicks, `10s` CDP heartbeat keeps MV3 `background.js` alive without visual debugging banners and auto-heals missing unpacked targets, and `--daemon` exits cleanly (`~471ms`) when Chrome closes.
 - **Added:** **Smart Auto-Chrome & Shortcut Icon Installer (`installer.ps1`)** — Automatically detects missing Chrome on fresh Windows/RDP hosts, downloads Google-signed official Google Chrome (`dl.google.com`, `Google LLC` Authenticode signature + `300 MB` limit), builds crisp `bin\p2send.ico` for `p2 send.lnk`, and enforces fail-closed `-PassThru` / `HasExited` startup verification.
