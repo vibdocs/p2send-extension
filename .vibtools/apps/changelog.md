@@ -1,8 +1,18 @@
 # Release Changelog
 
+## v3.0.7 (2026-12-17)
+
+**Latest stable Chrome release (`v3.0.7` — Visible Proxy List, `General | Proxy` Sub-Pages, Health Counters, Save Auto-Connect & SVG Geo Flag + Clean-Wipe CLI Installer)**
+
+- **Added & Fixed:** **Visible Proxy List, Non-Stuck Dirty State & `General | Proxy` Sub-Pages (`M41`)** — Kept saved/tested proxies visible inside `#proxyListInput` across **Save Settings**, **`[Test IP]`**, **`[Test All]`**, **`[Next IP]`**, and Side Panel reopen (`lastSyncedProxyListText` dirty diff fix), and cleanly organized `<form id="settingsForm">` into **`General | Proxy`** sub-pages while keeping `100%` of existing settings IDs and the shared **Vib Tools** footer intact.
+- **Added:** **Geo-IP Location Check, PAC Bypass Fix, Live Health Strip & Save Auto-Connect (`M41`)** — Added multi-provider Geo lookups (`ipwho.is`, `freeipapi.com`, `ipapi.co` + fallback endpoints) with dynamic `TEST_PAC_HOSTS` `paypal_only` PAC parity (eliminating false `Failed to fetch` VPS leaks), per-entry **`Total / Live / Invalid / Used`** chips, red `.invalid` row diagnostics inside `#proxyLineHealthList`, **`[Test All]`** + clickable row activation, `Save Settings` **`autoConnect`** with live proxy failover, crisp inline `<svg>` country flags in `.topbar` (`#topbarProxyBadge`) + bottom **Connected Location** Geo card (`Country`, `Exit IP`, `City / Area`, `ISP`, `Latency`, `Route`), and strict extension-only vault/log masking.
+- **Improved:** **Clean App + Profile Upgrade Installer (`M40 Option-01`)** — `installer/install.ps1` now cleanly resets prior `extension\`, `bin\`, `profile\`, and `launcher.log` artifacts after SHA-256 verification so Chrome never retains stale MV3 Service Worker bytecode caches across upgrades, while leaving your personal Chrome `User Data` untouched.
+
+[Download v3.0.7 ZIP](https://dl.vib.tools/extension/p2-send/v3.0.7/p2-send-v3.0.7-chrome.zip) · **SHA256:** `1c42961e105a275fb197b012c7b5d4acd9ca0b23df9414e31dfa8bcd73d808a3`
+
 ## v3.0.6 (2026-12-17)
 
-**Latest stable Chrome release (`v3.0.6` — Isolated IP / Proxy Engine, Persistent `Settings` Tab, `Save Settings`, UI Polish & 2-Step Split-Login Fix)**
+**Deprecated — superseded by `v3.0.7` Visible Proxy List, `General | Proxy` sub-pages, per-line health diagnostics, Save Auto-Connect, inline SVG Geo flags, and clean-wipe installer**
 
 - **Added:** **Isolated-Profile IP / Proxy Engine & `AES-256-GCM` Proxy Vault (`M38`)** — Opt-in `Use Proxy` toggle inside the bottom **Network & Proxy** card supports single or multi-line HTTP/HTTPS & SOCKS lists (guarding Chrome's `SOCKS5` user:pass restriction and PAC injection), stores proxy credentials exclusively in an extension-only AES-256-GCM vault inaccessible to content scripts, enforces fail-closed PAC (`127.0.0.1`/localhost/`ivib.cc`/`vib.tools` `DIRECT`), handles HTTP `407` proxy authentication with a `>2`-retry loop breaker and `3m` cooldown failover, enables WebRTC `disable_non_proxied_udp` protection, exposes **`Test IP` / `Next IP` / `Clear`** (`RUNNING`-locked) + **Reset** (`Use Proxy = OFF` preserving saved proxies), and supports **`Sticky`**, **`Rotate on Throttle Relogin`**, and **`Rotate on Auto-Refresh`** rotation without touching `content.js`.
 - **Added:** **Compact `Settings` Page (`#settingsTab`) & Bounded Safety Limits (`M35`)** — Expanded navigation to **`Dashboard | Stats | Logs | Settings`** with live `#activeSettingsSummary` on **Dashboard**, persistent cross-session `userSettings`, and 6 bounded **Safety & Retry Limits** (`Max Consecutive Skips`, `Gmail Dot Retries`, `Max Throttle Relogins`, `429 Cooldown Retries`, `Stuck Spinner Wait`, `Manual Login Window`).

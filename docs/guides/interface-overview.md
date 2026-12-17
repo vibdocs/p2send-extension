@@ -14,7 +14,7 @@ draft: false
 ## Screen Hierarchy
 
 ```text
-p2 send v3.0.6 Topbar (Logo + Title + Version)
+p2 send v3.0.7 Topbar (Logo + Title + Version + Country SVG Flag Pill + Help Link)
  ├── License Gate (shown when LOCKED)
  │    ├── License Key input + Paste button
  │    ├── Status message + Activate License button
@@ -27,7 +27,7 @@ p2 send v3.0.6 Topbar (Logo + Title + Version)
       │    ├── Status Strip: [VERIFIED] [IDLE MODE / RUNNING] | [Verify] [Logout]
       │    ├── Account selector (Mexico, Philippines, Australia, USA, United Kingdom (UK))
       │    ├── Email List textarea + inline progress summary
-      │    ├── Active Settings Summary chip row (Prefix/Account config, Delay, Refresh, Keep-Alive + [⚙ Settings] shortcut)
+      │    ├── Active Settings Summary chip row (Prefix/Account config, Delay, Refresh, Keep-Alive, Active Proxy + [⚙ Settings] shortcut)
       │    ├── Open Users Page button
       │    ├── Action Buttons: [ ▶ Start ]  [ ⏯ Resume ]  [ ■ Stop ]
       │    ├── LIVE STATUS Cards: [ Total ] [ Sent ] [ Failed ] [ Remaining ] + Progress Bar
@@ -46,12 +46,15 @@ p2 send v3.0.6 Topbar (Logo + Title + Version)
       │    ├── Summary counter ("X shown / Y saved") + copy feedback
       │    └── Scrollable Log Entries (timestamp, level, mode, email, step, UI Error, Network Error)
       │
-      └── Settings Tab (Persistent Preferences & Safety Caps)
-           ├── Batch & Timing: User ID Prefix, Delay (s), Refresh, Keep-Alive (1.5m)
-           ├── Session & Developer Recovery (auto-collapses on MX / PH / AU; shown on USA & UK): Auto-Login (UK / USA), Save Login (AES Local), PayPal Creds (Optional) + [Clear], Gmail Dot Retry
-           ├── Safety & Retry Limits (6 bounded inputs with compact inline range tags): Max Skips (1-10), Dot Retries (0-5), Relogin Cap (0-5), 429 Retries (1-4), Spinner Wait (10-30s), Manual Login (5-30m)
-           ├── Network & Proxy (bottom card): Use Proxy, WebRTC Leak Guard, Rotation Mode, Traffic Scope, Proxy List (AES encrypted), [Test IP] [Next IP] [Clear], Status line
-           └── [Save Settings] primary save button + [Reset to Safe Defaults] button + inline status feedback (unsaved/saved/error cues; pending edits also auto-save cleanly when switching tabs)
+      └── Settings Tab (Sub-Tabs: [ General ] | [ Proxy ])
+           ├── General Sub-Page
+           │    ├── Batch & Timing: User ID Prefix, Delay (s), Refresh, Keep-Alive (1.5m)
+           │    ├── Session & Developer Recovery (auto-collapses on MX / PH / AU; shown on USA & UK): Auto-Login (UK / USA), Save Login (AES Local), PayPal Creds (Optional) + [Clear], Gmail Dot Retry
+           │    └── Safety & Retry Limits (6 bounded inputs with compact inline range tags): Max Skips (1-10), Dot Retries (0-5), Relogin Cap (0-5), 429 Retries (1-4), Spinner Wait (10-30s), Manual Login (5-30m)
+           ├── Proxy Sub-Page
+           │    ├── Network & Proxy: Use Proxy, WebRTC Leak Guard, Rotation Mode, Traffic Scope, Analysis Bar (Total / Live / Invalid / Used), Editable Proxy List (AES-GCM stored at rest), Clickable Health List (red Invalid highlight + Live Geo), [Test IP] [Test All] [Next IP] [Clear], Status line
+           │    └── Connected Location Geo Card: Vector Country Flag, Country, Exit IP, City / Area, ISP / Org, Latency, Route
+           └── Shared Footer ([ Save Settings ] + [ Reset to Safe Defaults ] + inline status feedback)
       Footer (Dashboard, Stats, Logs, Settings): Copyright © 2026 Vib Tools · vib.tools
 ```
 
