@@ -1,8 +1,17 @@
 # Release Changelog
 
+## v3.0.8 (2026-12-17)
+
+**Latest stable Chrome release (`v3.0.8` — Universal Auto-Detect Proxy Bridge `AUTO · HTTP · SOCKS5 user:pass`, Geo-Probe Reliability & Accurate `USED` Counter)**
+
+- **Added:** **RAM-Token Loopback Proxy Bridge in Always-Live Runner (`M43` — Rebuilt `launcher.exe`)** — Upgraded `launcher.exe --daemon` (`481,792` B, SHA-256 `694a6132031a11c053c75b50eac15016f92ce67db80a22c3ac519bf3fd8f82e4`) with an in-memory `RtlGenRandom` `256`-bit token-protected local bridge (`127.0.0.1:0` `/__p2send_bridge` `403` + `Proxy-Authorization` `407` guards), CDP `awaitPromise` injection into `chrome.storage.session["p2sendLauncherBridge"]` (`0` plaintext secrets on disk), `AUTO` upstream protocol detection (`HTTP`, `HTTPS CONNECT`, remote-DNS `SOCKS5 user:pass`, `SOCKS4a`), `10s` network timeouts, and clean shutdown when Chrome closes.
+- **Improved & Fixed:** **Universal `AUTO` Proxy Engine, Multi-Provider Geo Probes & Honest `USED` Telemetry (`M43`)** — Updated `proxy-manager.js` and Proxy UI (`#proxyFormatHint` `AUTO · HTTP · SOCKS5`, bare `ip:port:user:pass` & `socks5://user:pass@` preview acceptance without false red errors, `DETECTED` scheme & `BRIDGE` badges), expanded Geo probes (`ipinfo.io`, `ipwho.is`, `get.geojs.io`, `free.freeipapi.com` + `*.freeipapi.com` PAC parity), normalized HTTPS-to-proxy `CONNECT` handling, removed premature `AbortError`/`>=2` loop breaks, and eliminated double/dead-probe `USED` counter inflation.
+
+[Download v3.0.8 ZIP](https://dl.vib.tools/extension/p2-send/v3.0.8/p2-send-v3.0.8-chrome.zip) · **SHA256:** `10db8a7675ff1edd4e1430311787aff5d47ac35fc1b67ea25d3aa3cedcf61652`
+
 ## v3.0.7 (2026-12-17)
 
-**Latest stable Chrome release (`v3.0.7` — Visible Proxy List, `General | Proxy` Sub-Pages, Health Counters, Save Auto-Connect & SVG Geo Flag + Clean-Wipe CLI Installer)**
+**Deprecated — superseded by `v3.0.8` Universal Auto-Detect Proxy Bridge (`HTTP` / `HTTPS` / `SOCKS5 user:pass`), multi-provider Geo-IP probes, and accurate `USED` telemetry**
 
 - **Added & Fixed:** **Visible Proxy List, Non-Stuck Dirty State & `General | Proxy` Sub-Pages (`M41`)** — Kept saved/tested proxies visible inside `#proxyListInput` across **Save Settings**, **`[Test IP]`**, **`[Test All]`**, **`[Next IP]`**, and Side Panel reopen (`lastSyncedProxyListText` dirty diff fix), and cleanly organized `<form id="settingsForm">` into **`General | Proxy`** sub-pages while keeping `100%` of existing settings IDs and the shared **Vib Tools** footer intact.
 - **Added:** **Geo-IP Location Check, PAC Bypass Fix, Live Health Strip & Save Auto-Connect (`M41`)** — Added multi-provider Geo lookups (`ipwho.is`, `freeipapi.com`, `ipapi.co` + fallback endpoints) with dynamic `TEST_PAC_HOSTS` `paypal_only` PAC parity (eliminating false `Failed to fetch` VPS leaks), per-entry **`Total / Live / Invalid / Used`** chips, red `.invalid` row diagnostics inside `#proxyLineHealthList`, **`[Test All]`** + clickable row activation, `Save Settings` **`autoConnect`** with live proxy failover, crisp inline `<svg>` country flags in `.topbar` (`#topbarProxyBadge`) + bottom **Connected Location** Geo card (`Country`, `Exit IP`, `City / Area`, `ISP`, `Latency`, `Route`), and strict extension-only vault/log masking.

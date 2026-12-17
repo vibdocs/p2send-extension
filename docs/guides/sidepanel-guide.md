@@ -7,7 +7,7 @@ draft: false
 
 # Side Panel Guide (`sidepanel.html`)
 
-**Overview:** The Chrome Side Panel is the primary workspace for configuring, running, and monitoring **p2 send (`v3.0.7`)**.
+**Overview:** The Chrome Side Panel is the primary workspace for configuring, running, and monitoring **p2 send (`v3.0.8`)**.
 
 **Location:** Click the **p2 send** icon in the Chrome toolbar to open the Side Panel beside your browser tab.
 
@@ -15,7 +15,7 @@ draft: false
 
 ## 1. Topbar & License Strip
 
-- **Topbar**: Displays the extension icon, **p2 send**, version **`v3.0.7`**, an active **Country SVG Flag + Code** pill whenever a proxy is enabled (click it to jump directly to **Settings → Proxy**), and a `?` Documentation link button.
+- **Topbar**: Displays the extension icon, **p2 send**, version **`v3.0.8`**, an active **Country SVG Flag + Code** pill whenever a proxy is enabled (click it to jump directly to **Settings → Proxy**), and a `?` Documentation link button.
 - **License Gate (when locked)**: Enter your LicenX key or click **Paste**, then click **Activate License**. See [License Activation](../getting-started/activation.md).
 - **Status Strip (when verified)**:
   - **VERIFIED** badge + **IDLE MODE** / **RUNNING** badge.
@@ -29,7 +29,7 @@ draft: false
 - **Dashboard**: Clean batch execution deck (**Account**, **Email List**, live **Active Settings Summary** readout with a one-click **Settings** shortcut, **Open Users Page**, **Start / Resume / Stop**, **LIVE STATUS** cards, and compact **Keep-Alive** status note).
 - **Stats**: Shows permanent lifetime statistics (**Attempted**, **Sent**, **Failed**, **Rate %**), current active batch status, per-account totals (`UK`, `USA`, `MX`, `PH`, `AU`), and up to `30` recent batch run sessions that remain saved even after completed emails leave **Email List** or a batch finishes (until **Reset Stats** is clicked).
 - **Logs**: Shows saved execution history, UI alerts, and PayPal network errors, with a red counter pill showing total `error` + `warn` entries. See [Logs & Root Diagnostics](logs-and-diagnostics.md).
-- **Settings**: Organized cleanly into **`General`** | **`Proxy`** sub-tabs sharing one bottom **Save Settings** / **Reset to Safe Defaults** bar across browser restarts, paused queues, and completed batches (**General**: `User ID Prefix`, `Delay (s)`, `Refresh`, `Keep-Alive (1.5m)`, contextual `USA`/`UK` Recovery & `Gmail Dot Retry` controls, `6` bounded **Safety & Retry Limits**; **Proxy**: `Use Proxy`, `WebRTC Leak Guard`, rotation mode, traffic scope, non-blanking encrypted proxy list, `Total / Live / Invalid / Used` analysis chips, red invalid highlights, **[Test IP] / [Test All] / [Next IP] / [Clear]**, and bottom **Connected Location** card). See [Extension Settings Reference](../settings/extension-settings.md).
+- **Settings**: Organized cleanly into **`General`** | **`Proxy`** sub-tabs sharing one bottom **Save Settings** / **Reset to Safe Defaults** bar across browser restarts, paused queues, and completed batches (**General**: `User ID Prefix`, `Delay (s)`, `Refresh`, `Keep-Alive (1.5m)`, contextual `USA`/`UK` Recovery & `Gmail Dot Retry` controls, `6` bounded **Safety & Retry Limits**; **Proxy**: `Use Proxy`, `WebRTC Leak Guard`, rotation mode, traffic scope, non-blanking universal **`AUTO · HTTP · SOCKS5`** encrypted proxy list incl. `ip:port:user:pass` & `socks5://user:pass@`, `Total / Live / Invalid / Used` analysis chips, protocol/`Bridge` badges, red invalid highlights, **[Test IP] / [Test All] / [Next IP] / [Clear]**, and bottom **Connected Location** card). See [Extension Settings Reference](../settings/extension-settings.md).
 
 ---
 
@@ -48,7 +48,7 @@ draft: false
 | **Delay (s)** | Seconds to wait after each user (`0`–`120`, default `3`). Configured in **Settings** and displayed in Dashboard's **Active Settings Summary**; on `UK` & `USA`, PayPal's `"Done"` confirmation modal stays visible during this wait | **Settings** tab (saved permanently) |
 | **Refresh** | Reloads the PayPal page automatically after every *N* users (`0`–`500`, default `10`; `0` disables auto-refresh) | **Settings** tab (saved permanently) |
 | **Safety & Retry Limits** | Six bounded controls in **Settings** (`Circuit Breaker Skips`, `Gmail Dot Retries`, `Throttle Re-Logins`, `429 Cooldown Retries`, `Stuck Spinner Wait`, `Manual Recovery Timeout`) plus **Save Settings** & **Reset to Safe Defaults** | **Settings** tab (saved permanently) |
-| **Network & Proxy & Connected Location** | Dedicated **Proxy** sub-tab: **Use Proxy**, **WebRTC Leak Guard**, **Rotation Mode** (`Sticky` / `Switch on Relogin` / `Switch on Refresh`), **Traffic Scope** (`PayPal Only` / `All Web`), live **`Total / Live / Invalid / Used`** chips, visible non-blanking `AES-GCM` encrypted **Proxy List**, clickable per-line health list (highlighting broken/syntax-invalid entries in red), **[Test IP]** / **[Test All]** / **[Next IP]** / **[Clear]** controls, auto-connect/failover on **Save Settings**, and bottom **Connected Location** Geo card | **Settings → Proxy** sub-tab (saved cleanly) |
+| **Network & Proxy & Connected Location** | Dedicated **Proxy** sub-tab: **Use Proxy**, **WebRTC Leak Guard**, **Rotation Mode** (`Sticky` / `Switch on Relogin` / `Switch on Refresh`), **Traffic Scope** (`PayPal Only` / `All Web`), live **`Total / Live / Invalid / Used`** chips, visible non-blanking `AES-GCM` encrypted **Proxy List** (`AUTO · HTTP · SOCKS5` supporting bare `ip:port:user:pass`, `http://`, `https://`, `socks4://`, & `socks5://user:pass@` via launcher bridge), clickable per-line health list (protocol/`Bridge` badges + red invalid highlights), **[Test IP]** / **[Test All]** / **[Next IP]** / **[Clear]** controls, auto-connect/failover on **Save Settings**, and bottom **Connected Location** Geo card | **Settings → Proxy** sub-tab (saved cleanly) |
 
 ---
 

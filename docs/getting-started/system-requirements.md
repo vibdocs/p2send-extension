@@ -7,7 +7,7 @@ draft: false
 
 # System Requirements
 
-Before installing and running **p2 send (`v3.0.7`)**, verify that your environment meets these requirements:
+Before installing and running **p2 send (`v3.0.8`)**, verify that your environment meets these requirements:
 
 | Requirement | Details |
 | :--- | :--- |
@@ -16,6 +16,7 @@ Before installing and running **p2 send (`v3.0.7`)**, verify that your environme
 | **Internet Access** | Required to reach **PayPal** (`13` regional PayPal domains including `paypal.com`, `paypal.co.uk`, `paypal.com.au`, `paypal.com.mx`, `paypal.com.ph`, `paypal.ca`, `auth.paypal.com`), **LicenX** (`https://ivib.cc`), and `https://get.vib.tools` / `https://dl.vib.tools` (CLI installer) |
 | **PayPal Account** | A logged-in **PayPal Business** account with access to **Manage Users** (`https://www.paypal.com/businessmanage/users`) for one of the supported regions: **Mexico**, **Philippines**, **Australia**, **USA**, or **United Kingdom (UK)** |
 | **License Key** | An active **LicenX** license key (required to unlock the Side Panel controls) |
+| **Proxy Bridge (Optional)** | **Windows Launcher (`launcher.exe`)** included with `irm "https://get.vib.tools/p2-send" \| iex` provides an automatic RAM-only loopback bridge supporting `AUTO` (`HTTP` / `HTTPS` / `SOCKS5 user:pass` / `SOCKS4`); direct unpacked installs support `HTTP`/`HTTPS` auth and IP-whitelisted `SOCKS5`/`SOCKS4` |
 
 > [!NOTE]
 > Mobile browsers do not support this desktop Chrome Side Panel extension.

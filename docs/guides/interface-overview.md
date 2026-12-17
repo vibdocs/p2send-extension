@@ -14,7 +14,7 @@ draft: false
 ## Screen Hierarchy
 
 ```text
-p2 send v3.0.7 Topbar (Logo + Title + Version + Country SVG Flag Pill + Help Link)
+p2 send v3.0.8 Topbar (Logo + Title + Version + Country SVG Flag Pill + Help Link)
  ├── License Gate (shown when LOCKED)
  │    ├── License Key input + Paste button
  │    ├── Status message + Activate License button
@@ -52,8 +52,8 @@ p2 send v3.0.7 Topbar (Logo + Title + Version + Country SVG Flag Pill + Help Lin
            │    ├── Session & Developer Recovery (auto-collapses on MX / PH / AU; shown on USA & UK): Auto-Login (UK / USA), Save Login (AES Local), PayPal Creds (Optional) + [Clear], Gmail Dot Retry
            │    └── Safety & Retry Limits (6 bounded inputs with compact inline range tags): Max Skips (1-10), Dot Retries (0-5), Relogin Cap (0-5), 429 Retries (1-4), Spinner Wait (10-30s), Manual Login (5-30m)
            ├── Proxy Sub-Page
-           │    ├── Network & Proxy: Use Proxy, WebRTC Leak Guard, Rotation Mode, Traffic Scope, Analysis Bar (Total / Live / Invalid / Used), Editable Proxy List (AES-GCM stored at rest), Clickable Health List (red Invalid highlight + Live Geo), [Test IP] [Test All] [Next IP] [Clear], Status line
-           │    └── Connected Location Geo Card: Vector Country Flag, Country, Exit IP, City / Area, ISP / Org, Latency, Route
+           │    ├── Network & Proxy: Use Proxy, WebRTC Leak Guard, Rotation Mode, Traffic Scope, Analysis Bar (Total / Live / Invalid / Used), Universal Proxy List (AUTO · HTTP · SOCKS5, AES-GCM stored at rest), Clickable Health List (Protocol/Bridge badges + red Invalid highlight + Live Geo), [Test IP] [Test All] [Next IP] [Clear], Status line
+           │    └── Connected Location Geo Card: Vector Country Flag, Country, Exit IP, City / Area, ISP / Org, Latency, Route (Scope · Mode · Bridge/Proto)
            └── Shared Footer ([ Save Settings ] + [ Reset to Safe Defaults ] + inline status feedback)
       Footer (Dashboard, Stats, Logs, Settings): Copyright © 2026 Vib Tools · vib.tools
 ```

@@ -83,3 +83,8 @@ Use the **Logs** tab (**Dashboard | Stats | Logs | Settings**) to inspect exact 
 ## License Activation or Clipboard Paste Issues
 - **`Clipboard access blocked — press Ctrl+V to paste.`**: Click inside **License Key** and paste with `Ctrl+V`.
 - **`Invalid or unauthorized license key.` / `Cannot reach license server.`**: Verify your key, check internet access to `https://ivib.cc`, or contact support (`WhatsApp: +880 1795-470603`, `Telegram: @xtrem100`, `Website: https://vib.tools/`).
+
+## Proxy Errors (`SOCKS5 user:pass`, `407`, or `Failed to fetch`)
+- **`SOCKS5/SOCKS4 with username/password requires launching Chrome via the p2 send launcher app`**: You loaded the unpacked Chrome profile directly without `launcher.exe`. Launch **p2 send** via its Desktop shortcut / `launcher.exe` so the Always-Live loopback bridge is running in RAM, or switch to an `HTTP`/`HTTPS` proxy or IP-whitelisted `SOCKS5`.
+- **`Proxy authentication failed — verify username and password` / `407`**: Confirm the proxy `ip:port:user:pass` credentials (or IP whitelist expiry) with your provider and click **Save Settings** or **Test IP**. Dead probes no longer inflate your `USED` counter.
+- **Standard `https://` proxy fails direct TLS handshake**: Re-run **Save Settings** or **Test IP**; **p2 send** automatically normalizes HTTP-CONNECT proxies pasted with `https://` (`PROXY` / bridge `auto`) and probes `ipinfo.io`, `ipwho.is`, `get.geojs.io`, `free.freeipapi.com`, and IP fallbacks (`api.ipify.org`, `checkip.amazonaws.com`) reliably.

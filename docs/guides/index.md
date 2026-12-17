@@ -6,7 +6,7 @@ order: 3
 
 # User Guides
 
-Detailed guides for every screen, panel, and control in **p2 send (`v3.0.7`)**.
+Detailed guides for every screen, panel, and control in **p2 send (`v3.0.8`)**.
 
 - [Interface Overview](interface-overview.md) — Visual map of the Side Panel header, **Dashboard**, **Stats**, **Logs**, and **Settings** views.
 - [Side Panel Guide](sidepanel-guide.md) — Complete reference for every input, toggle, button, **Stats** analytics tab, **Settings** tab, and **LIVE STATUS** card.
