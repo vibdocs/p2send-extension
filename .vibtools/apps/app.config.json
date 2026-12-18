@@ -39,7 +39,7 @@
       "url": "https://dl.vib.tools/extension/p2-send/v3.1.1/launcher.exe",
       "version": "0.1.0",
       "required": false,
-      "note": "Always-Live zero-dependency static-CRT isolated CDP Chrome helper with encrypted extension vault auto-installed by the PowerShell CLI script."
+      "note": "Always-Live static-CRT isolated CDP Chrome launcher with encrypted vault auto-installed by the PowerShell CLI script."
     }
   ],
   "links": {
