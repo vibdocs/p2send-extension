@@ -6,6 +6,6 @@ order: 5
 
 # Settings
 
-Reference documentation for every configurable option, timer, toggle, and storage boundary in **p2 send (`v3.0.9`)**.
+Reference documentation for every configurable option, timer, toggle, and storage boundary in **p2 send (`v3.1.0`)**.
 
 - [Extension Settings Reference](extension-settings.md) — Complete table of persistent **Settings** controls, **Safety & Retry Limits**, valid ranges, and storage boundaries.

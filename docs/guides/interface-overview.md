@@ -14,7 +14,7 @@ draft: false
 ## Screen Hierarchy
 
 ```text
-p2 send v3.0.9 Topbar (Logo + Title + Version + Country SVG Flag Pill + Help Link)
+p2 send v3.1.0 Topbar (Logo + Title + Version + Country SVG Flag Pill + Help Link)
  ├── License Gate (shown when LOCKED)
  │    ├── License Key input + Paste button
  │    ├── Status message + Activate License button

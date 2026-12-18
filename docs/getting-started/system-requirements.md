@@ -7,7 +7,7 @@ draft: false
 
 # System Requirements
 
-Before installing and running **p2 send (`v3.0.9`)**, verify that your environment meets these requirements:
+Before installing and running **p2 send (`v3.1.0`)**, verify that your environment meets these requirements:
 
 | Requirement | Details |
 | :--- | :--- |
@@ -17,6 +17,7 @@ Before installing and running **p2 send (`v3.0.9`)**, verify that your environme
 | **PayPal Account** | A logged-in **PayPal Business** account with access to **Manage Users** (`https://www.paypal.com/businessmanage/users`) for one of the supported regions: **Mexico**, **Philippines**, **Australia**, **New Zealand (NZ)**, **Canada (CA)**, **USA**, or **United Kingdom (UK)** |
 | **License Key** | An active **LicenX** license key (required to unlock the Side Panel controls) |
 | **Proxy Bridge (Optional)** | **Windows Launcher (`launcher.exe`)** included with `irm "https://get.vib.tools/p2-send" \| iex` provides an automatic RAM-only loopback bridge supporting `AUTO` (`HTTP` / `HTTPS` / `SOCKS5 user:pass` / `SOCKS4`); direct unpacked installs support `HTTP`/`HTTPS` auth and IP-whitelisted `SOCKS5`/`SOCKS4` |
+| **Windows Launcher Protection** | Isolated `%LOCALAPPDATA%\VibTools\p2-send` profile enforces `"developer_mode": false`, non-blocking `200ms` DevTools/`view-source:`/`chrome://extensions` blocking (`127.0.0.1` CDP), and in `LauncherOnly` vault mode decrypts runtime files strictly into a locked hidden `.rt` cache wiped on Chrome exit (`0` changes to your regular Chrome `User Data` profile) |
 
 > [!NOTE]
 > Mobile browsers do not support this desktop Chrome Side Panel extension.

@@ -7,7 +7,7 @@
   "category": "Browser Extensions",
   "access": "Paid",
   "icon": "https://raw.githubusercontent.com/vibdocs/p2send-extension/main/.vibtools/logo.png",
-  "latest": "3.0.9",
+  "latest": "3.1.0",
   "installer": {
     "type": "powershell",
     "script": "https://dl.vib.tools/extension/p2-send/installer.ps1"
@@ -36,10 +36,10 @@
     },
     {
       "name": "p2 send Chrome Launcher",
-      "url": "https://dl.vib.tools/extension/p2-send/v3.0.9/launcher.exe",
+      "url": "https://dl.vib.tools/extension/p2-send/v3.1.0/launcher.exe",
       "version": "0.1.0",
       "required": false,
-      "note": "Always-Live isolated CDP Chrome helper auto-installed by the PowerShell CLI script."
+      "note": "Always-Live isolated CDP Chrome helper with encrypted extension vault auto-installed by the PowerShell CLI script."
     }
   ],
   "links": {
@@ -48,13 +48,22 @@
     "license": "https://vib.tools/"
   },
   "versions": {
+    "3.1.0": {
+      "url": "https://dl.vib.tools/extension/p2-send/v3.1.0/p2-send-v3.1.0-chrome.zip",
+      "installer": "https://dl.vib.tools/extension/p2-send/v3.1.0/installer.ps1",
+      "size": "1 KB",
+      "sha256": "49f4a6de59579a3b7ed524ec760a2786e66d3bf05a1a0cb0ecf5f637c6f23055",
+      "released_at": "2026-12-18",
+      "channel": "stable"
+    },
     "3.0.9": {
       "url": "https://dl.vib.tools/extension/p2-send/v3.0.9/p2-send-v3.0.9-chrome.zip",
       "installer": "https://dl.vib.tools/extension/p2-send/v3.0.9/installer.ps1",
       "size": "350 KB",
       "sha256": "7e089fc1cb9dd3f27df83b7702ded55c8f373c79d090394a3a31ed5c5620906f",
       "released_at": "2026-12-18",
-      "channel": "stable"
+      "channel": "stable",
+      "deprecated": true
     },
     "3.0.8": {
       "url": "https://dl.vib.tools/extension/p2-send/v3.0.8/p2-send-v3.0.8-chrome.zip",

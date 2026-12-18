@@ -1,8 +1,18 @@
 # Release Changelog
 
+## v3.1.0 (2026-12-18)
+
+**Latest stable Chrome release (`v3.1.0` — Protected EXE Extension Vault, Win32 `FILE_SHARE_READ` Lock, DevTools Guard & `LauncherOnly` Installer)**
+
+- **Security & Architecture (`M47` — Protected EXE Extension Vault & Modular `10`-Module Launcher):** Minified extension assets (`esbuild`, preserving `LicenX` `3.0.0` WASM & `124` UI controls) are packed into an authenticated `P2V1` AES-256-GCM vault embedded directly inside the rebuilt Rust launcher (`launcher.exe`, `1,504,256` B, SHA-256 `6212b83f799b423b34f3f06ad15bdd765a4033217415b1a18b93673544f497bc`). At launch, `launcher.exe` decrypts in RAM via Win32 CNG `bcrypt.dll` into a deterministic `Hidden | System` `.rt\` cache (keeping Extension ID, AES vaults, and `chrome.storage` persistent across runs), holds `FILE_SHARE_READ` anti-tamper locks blocking external writes/deletes, and wipes `.rt\` cleanly upon Chrome exit (`0` plaintext files left on disk).
+- **Anti-Inspection Hardening (`M47`):** Atomically locks isolated `profile\Default\Preferences` `"extensions.ui.developer_mode": false` (`0` global Registry edits), binds CDP strictly to `127.0.0.1`, hides `.p2send-*` profile state files, and enforces a non-blocking `200ms` CDP target guard closing `devtools://`, `chrome://extensions`, `chrome://inspect`, `chrome://settings/extensions`, `view-source:`, raw extension `.js`/`.wasm` tabs, and localhost CDP views with a `3`-strike lockdown while preserving the Side Panel and MV3 Service Worker.
+- **Zero-Source Wrapper ZIP & `LauncherOnly` CLI (`M47` / `M48`):** Ships `v3.1.0` natively via `InstallMode = 'LauncherOnly'` inside `installer/install.ps1` (`59,041` B, extracting `bin\p2send.ico` via `--extract-icon` without extracting source `.js` files) alongside the `985` B Zero-Source `Start-p2-send.cmd` Wrapper ZIP (`v3.0.1–v3.0.9` `ArchiveWithLauncher` releases remain fully intact).
+
+[Download v3.1.0 Wrapper ZIP](https://dl.vib.tools/extension/p2-send/v3.1.0/p2-send-v3.1.0-chrome.zip) (`SHA256: 49f4a6de59579a3b7ed524ec760a2786e66d3bf05a1a0cb0ecf5f637c6f23055`) · [Download v3.1.0 Launcher](https://dl.vib.tools/extension/p2-send/v3.1.0/launcher.exe) (`SHA256: 6212b83f799b423b34f3f06ad15bdd765a4033217415b1a18b93673544f497bc`)
+
 ## v3.0.9 (2026-12-18)
 
-**Latest stable Chrome release (`v3.0.9` — `New Zealand (NZ)` & `Canada (CA)` Invite Workflows, Mid-Run Auto-Login `accountType` Preservation & `7`-Country `Stats`)**
+**Deprecated — superseded by `v3.1.0` Protected EXE Extension Vault, Win32 `FILE_SHARE_READ` Lock, DevTools Guard & `LauncherOnly` Installer**
 
 - **Added:** **`New Zealand (NZ)` & `Canada (CA)` PayPal Business Automation (`M45` — `15` Regional Origins)** — Added `New Zealand (NZ)` (`newzealand`, `4`-digit NZ postcodes) and `Canada (CA)` (`canada`, matched province-postcode pools) across the Side Panel (`#accountType`), `15`-origin host injection (adding `paypal.co.nz`), `paypal_only` PAC routing (`paypal.ca` & `paypal.co.nz`), `MX / PH / AU / NZ / CA` `User ID Prefix`, unified Step 5 (`permission_API_ACCESS`) / Step 6 (`"You added a user"`) completion while keeping Australia's `handle-add-user` cleanly isolated, and a `7`-country `Stats` breakdown (`UK`, `USA`, `MX`, `PH`, `AU`, `NZ`, `CA`).
 - **Improved:** **`UK / USA / NZ / CA` Auto-Login Session Preservation (`M45`)** — Preserves the exact active `accountType` (`uk`, `usa`, `newzealand`, or `canada`) across Watchdog public-home routing, mid-flow `/signin/` session-expiry auto-recovery, and post-refresh auto-resume, while keeping `Gmail Dot Retry` strictly restricted to `UK` and `USA` Developer flows.

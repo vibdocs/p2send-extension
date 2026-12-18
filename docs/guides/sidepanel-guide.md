@@ -7,7 +7,7 @@ draft: false
 
 # Side Panel Guide (`sidepanel.html`)
 
-**Overview:** The Chrome Side Panel is the primary workspace for configuring, running, and monitoring **p2 send (`v3.0.9`)**.
+**Overview:** The Chrome Side Panel is the primary workspace for configuring, running, and monitoring **p2 send (`v3.1.0`)**.
 
 **Location:** Click the **p2 send** icon in the Chrome toolbar to open the Side Panel beside your browser tab.
 
@@ -15,7 +15,7 @@ draft: false
 
 ## 1. Topbar & License Strip
 
-- **Topbar**: Displays the extension icon, **p2 send**, version **`v3.0.9`**, an active **Country SVG Flag + Code** pill whenever a proxy is enabled (click it to jump directly to **Settings → Proxy**), and a `?` Documentation link button.
+- **Topbar**: Displays the extension icon, **p2 send**, version **`v3.1.0`**, an active **Country SVG Flag + Code** pill whenever a proxy is enabled (click it to jump directly to **Settings → Proxy**), and a `?` Documentation link button.
 - **License Gate (when locked)**: Enter your LicenX key or click **Paste**, then click **Activate License**. See [License Activation](../getting-started/activation.md).
 - **Status Strip (when verified)**:
   - **VERIFIED** badge + **IDLE MODE** / **RUNNING** badge.
