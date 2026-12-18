@@ -6,7 +6,7 @@ order: 6
 
 # Help & Support
 
-Find solutions to common issues, answers to frequent questions, and verified product boundaries for **p2 send (`v3.1.0`)**.
+Find solutions to common issues, answers to frequent questions, and verified product boundaries for **p2 send (`v3.1.1`)**.
 
 - [Troubleshooting](troubleshooting.md) — Verified error messages, causes, and step-by-step recovery.
 - [Frequently Asked Questions (FAQ)](faq.md) — Quick answers about countries, logs, licenses, and safety guards.

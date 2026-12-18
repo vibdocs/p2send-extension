@@ -7,7 +7,7 @@ draft: false
 
 # Installation
 
-**Overview:** Install **p2 send** (`v3.1.0`) in **Google Chrome** either using the **one-command Windows CLI installer** (recommended — auto-installs Google Chrome if missing, sets up an isolated Chrome profile, and launches an Always-Live Rust CDP helper from Cloudflare R2) or manually as an unpacked extension folder.
+**Overview:** Install **p2 send** (`v3.1.1`) in **Google Chrome** either using the **one-command Windows CLI installer** (recommended — auto-installs Google Chrome if missing, sets up an isolated Chrome profile, and launches an Always-Live Rust CDP helper from Cloudflare R2) or manually as an unpacked extension folder.
 
 **Requirements:**
 - Desktop **Google Chrome** (auto-installed silently from official `dl.google.com` if missing on Windows via Option 1, or pre-installed for Option 2).
@@ -33,14 +33,14 @@ Installs `p2 send` cleanly into `%LOCALAPPDATA%\VibTools\p2-send` using SHA-256 
 
 ### Optional CLI Script Parameters
 If you save or run `installer.ps1` directly from PowerShell, the installer also accepts:
-- `-Version 3.1.0` — Pin a specific trusted version (`3.0.1`, `3.0.2`, `3.0.3`, `3.0.4`, `3.0.5`, `3.0.6`, `3.0.7`, `3.0.8`, `3.0.9`, or `3.1.0`).
+- `-Version 3.1.1` — Pin a specific trusted version (`3.0.1`, `3.0.2`, `3.0.3`, `3.0.4`, `3.0.5`, `3.0.6`, `3.0.7`, `3.0.8`, `3.0.9`, `3.1.0`, or `3.1.1`).
 - `-InstallMode Auto | ArchiveWithLauncher | LauncherOnly` — Selects installation mode (`Auto` uses `ArchiveWithLauncher` for `3.0.1–3.0.9` and `LauncherOnly` for encrypted-vault wrapper builds or standalone `-LauncherLocalPath`).
 - `-InstallRoot <path>` — Override the `%LOCALAPPDATA%\VibTools\p2-send` install folder.
 - `-NoLaunch` — Skip launching Chrome immediately after installation.
 - `-NoShortcut` — Skip creating the Desktop shortcut (`p2 send.lnk`).
 - **Developers (Local Repository Build)**:
   ```powershell
-  powershell -ExecutionPolicy Bypass -File .\installer\install.ps1 -LocalReleaseDir .\release\v3.1.0 -LauncherLocalPath .\launcher\target\release\launcher.exe
+  powershell -ExecutionPolicy Bypass -File .\installer\install.ps1 -LocalReleaseDir .\release\v3.1.1 -LauncherLocalPath .\launcher\target\release\launcher.exe
   ```
   Or test `LauncherOnly` vault mode locally against the compiled launcher:
   ```powershell
@@ -65,7 +65,7 @@ Use this option on **macOS**, **Linux**, or if you prefer loading `p2 send` manu
 ---
 
 ## Expected Result
-- **p2 send** opens in Google Chrome as version `3.1.0` with no manifest errors.
+- **p2 send** opens in Google Chrome as version `3.1.1` with no manifest errors.
 - Clicking the **p2 send** toolbar icon opens the **p2 send** Side Panel on the side of your browser window.
 
 ## Next Step

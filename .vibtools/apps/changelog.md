@@ -1,8 +1,17 @@
 # Release Changelog
 
+## v3.1.1 (2026-12-19)
+
+**Latest stable Chrome release (`v3.1.1` — Static-CRT Zero VC++ Dependency `launcher.exe`, Pre-Publish PE Whitelist Gate & Fail-Fast `--extract-icon` Installer)**
+
+- **Fixed Runtime Crash (`M49` — Static MSVC CRT `launcher.exe`):** Enabled Cargo static CRT linking (`+crt-static`) with `[lints.rust] warnings = "deny"`, eliminating external `VCRUNTIME140.dll` and `api-ms-win-crt-*.dll` (`0xC0000135` / `-1073741515`) runtime dependencies so `launcher.exe` (`1,602,560` B, SHA-256 `a4aeb351389c84e54c598c56abee4093279475a7761b0f572557f31923715170`) runs immediately on fresh Windows 10/11 and Server RDP hosts without installing `vc_redist.x64.exe`.
+- **Hardened Release & Installer Gates (`M49`):** Enforced an automated PE32/PE32+ Import & Delay-Load system-DLL whitelist validator inside the Cloudflare R2 release publisher (`0` VC++ / UCRT DLLs permitted) and replaced silent `try/catch` `--extract-icon` handling in `installer.ps1` (`59,990` B) with fail-fast `-1073741515` (`0xC0000135 STATUS_DLL_NOT_FOUND`) & invalid-ICO validation while preserving full backward compatibility for `v3.0.1–v3.1.0`.
+
+[Download v3.1.1 Wrapper ZIP](https://dl.vib.tools/extension/p2-send/v3.1.1/p2-send-v3.1.1-chrome.zip) (`SHA256: 52baa0d47e5b49f7ea213c9fb2544fd7903ef311fa0760de8ad11b23c008e5ee`) · [Download v3.1.1 Launcher](https://dl.vib.tools/extension/p2-send/v3.1.1/launcher.exe) (`SHA256: a4aeb351389c84e54c598c56abee4093279475a7761b0f572557f31923715170`)
+
 ## v3.1.0 (2026-12-18)
 
-**Latest stable Chrome release (`v3.1.0` — Protected EXE Extension Vault, Win32 `FILE_SHARE_READ` Lock, DevTools Guard & `LauncherOnly` Installer)**
+**Deprecated — superseded by `v3.1.1` Zero-Dependency Static-CRT `launcher.exe`, Pre-Publish PE Whitelist Gate & Fail-Fast `--extract-icon` Installer**
 
 - **Security & Architecture (`M47` — Protected EXE Extension Vault & Modular `10`-Module Launcher):** Minified extension assets (`esbuild`, preserving `LicenX` `3.0.0` WASM & `124` UI controls) are packed into an authenticated `P2V1` AES-256-GCM vault embedded directly inside the rebuilt Rust launcher (`launcher.exe`, `1,504,256` B, SHA-256 `6212b83f799b423b34f3f06ad15bdd765a4033217415b1a18b93673544f497bc`). At launch, `launcher.exe` decrypts in RAM via Win32 CNG `bcrypt.dll` into a deterministic `Hidden | System` `.rt\` cache (keeping Extension ID, AES vaults, and `chrome.storage` persistent across runs), holds `FILE_SHARE_READ` anti-tamper locks blocking external writes/deletes, and wipes `.rt\` cleanly upon Chrome exit (`0` plaintext files left on disk).
 - **Anti-Inspection Hardening (`M47`):** Atomically locks isolated `profile\Default\Preferences` `"extensions.ui.developer_mode": false` (`0` global Registry edits), binds CDP strictly to `127.0.0.1`, hides `.p2send-*` profile state files, and enforces a non-blocking `200ms` CDP target guard closing `devtools://`, `chrome://extensions`, `chrome://inspect`, `chrome://settings/extensions`, `view-source:`, raw extension `.js`/`.wasm` tabs, and localhost CDP views with a `3`-strike lockdown while preserving the Side Panel and MV3 Service Worker.
